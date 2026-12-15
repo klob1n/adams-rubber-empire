@@ -48,24 +48,24 @@ footer{max-width:1100px;margin:0 auto;padding:0 18px 30px;color:#71819f;font-siz
  <div style="margin-top:17px"><div class="sectionhead"><h2>Story</h2><span class="muted" id="chapter">Kapitel 1</span></div><div class="story" id="story"></div></div>
 </section>
 <section class="panel">
- <div class="tabs"><button class="tab" data-tab="shop">Verbesserungen</button><button class="tab" data-tab="family">Familie</button><button class="tab" data-tab="log">Nachrichten</button><button class="tab" data-tab="contracts">Aufträge</button><button class="tab" data-tab="research">Forschung</button></div>
+ <div class="tabs"><button class="tab" data-tab="shop">Verbesserungen</button><button class="tab" data-tab="family">Familie</button><button class="tab" data-tab="log">Nachrichten</button><button class="tab" data-tab="contracts">Aufträge</button><button class="tab" data-tab="research">Forschung</button><button class="tab" data-tab="products">Produktlinien</button><button class="tab" data-tab="achievements">Erfolge</button></div>
  <div id="shopTab"><div class="sectionhead"><h2>Investiere in dein Geschäft</h2><span class="muted">Upgrades</span></div><div id="upgrades"></div></div>
  <div id="familyTab" class="hidden"><div class="sectionhead"><h2>Familienhilfe</h2><span class="muted">Gemeinsam stärker</span></div><div id="father"></div></div>
- <div id="logTab" class="hidden"><div class="sectionhead"><h2>Was bisher geschah</h2><button id="clearLog">Leeren</button></div><div class="log" id="log"></div></div><div id="contractsTab" class="hidden"><div class="sectionhead"><h2>Kundenaufträge</h2><span class="muted">Prämien verdienen</span></div><p class="muted">Erfülle Bestellungen und erhalte zusätzliche Prämien.</p><div id="contracts"></div></div><div id="researchTab" class="hidden"><div class="sectionhead"><h2>Forschung & Entwicklung</h2><span class="muted">Ab 50 Verkäufen</span></div><p class="muted">Investiere in bessere Materialien und effizientere Abläufe.</p><div id="research"></div></div>
+ <div id="logTab" class="hidden"><div class="sectionhead"><h2>Was bisher geschah</h2><button id="clearLog">Leeren</button></div><div class="log" id="log"></div></div><div id="contractsTab" class="hidden"><div class="sectionhead"><h2>Kundenaufträge</h2><span class="muted">Prämien verdienen</span></div><p class="muted">Erfülle Bestellungen und erhalte zusätzliche Prämien.</p><div id="contracts"></div></div><div id="researchTab" class="hidden"><div class="sectionhead"><h2>Forschung & Entwicklung</h2><span class="muted">Ab 50 Verkäufen</span></div><p class="muted">Investiere in bessere Materialien und effizientere Abläufe.</p><div id="research"></div></div><div id="productsTab" class="hidden"><div class="sectionhead"><h2>Produktlinien</h2><span class="muted">Neue Märkte erobern</span></div><p class="muted">Entwickle Spezialbeläge mit höheren Verkaufspreisen. Wechsle jederzeit zwischen deinen freigeschalteten Linien.</p><div id="products"></div></div><div id="achievementsTab" class="hidden"><div class="sectionhead"><h2>Erfolge & Meilensteine</h2><span class="muted">Prämien kassieren</span></div><p class="muted">Dein Fortschritt wird belohnt. Erfolge zahlen Geld direkt in die Firmenkasse.</p><div id="achievements"></div></div>
 </section>
 </main>
 <footer>Dein Spielstand wird automatisch auf diesem Gerät und in diesem Browser gespeichert. Für einen Gerätewechsel nutze später einen Export-Spielstand.</footer><div id="toast"></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const fresh=()=>({money:35,stock:0,sold:0,made:0,price:25,quality:1,auto:0,workers:0,marketing:0,father:false,fatherLevel:0,chapter:1,logs:[],last:Date.now(),totalEarned:0,contracts:[],saleBatch:1,saleBatchLevel:0,autoSell:0,autoSellLevel:0,researchFormula:false,researchProduction:false,researchMarket:false,eventName:"",eventType:"",eventUntil:0,nextEvent:Date.now()+65000});
+const fresh=()=>({money:35,stock:0,sold:0,made:0,price:25,quality:1,auto:0,workers:0,marketing:0,father:false,fatherLevel:0,chapter:1,logs:[],last:Date.now(),totalEarned:0,contracts:[],saleBatch:1,saleBatchLevel:0,autoSell:0,autoSellLevel:0,researchFormula:false,researchProduction:false,researchMarket:false,eventName:"",eventType:"",eventUntil:0,nextEvent:Date.now()+65000,activeProduct:'spin',ownedProducts:['spin'],claimedAchievements:[]});
 let g=fresh(),tab='shop',toastTimer;
 const upgrades=[
-{id:'mat',name:'Besseres Rohmaterial',desc:'Jeder Klick stellt 2 Beläge her.',cost:80,buy:()=>g.quality++,owned:()=>g.quality-1,show:()=>g.quality<5},
-{id:'press',name:'Kleine Schneidemaschine',desc:'Produziert automatisch 0,25 Beläge pro Sekunde.',cost:160,buy:()=>g.auto+=.25,owned:()=>Math.round(g.auto*4),show:()=>g.auto<3},
-{id:'ads',name:'Kleine Werbekampagne',desc:'Mehr Leute entdecken Adam’s Spin Pro.',cost:220,buy:()=>g.marketing++,owned:()=>g.marketing,show:()=>g.marketing<5},
-{id:'staff',name:'Aushilfe einstellen',desc:'Hilft beim Herstellen: +0,8 Beläge pro Sekunde.',cost:450,buy:()=>g.workers++,owned:()=>g.workers,show:()=>g.workers<8},
-{id:'price',name:'Premium-Verpackung',desc:'Du kannst den Belag für mehr Geld verkaufen.',cost:300,buy:()=>g.price+=5,owned:()=>Math.round((g.price-25)/5),show:()=>g.price<60}
+{id:'mat',name:'Besseres Rohmaterial',desc:'Jeder Klick stellt 2 Beläge her.',cost:80,buy:()=>g.quality++,owned:()=>g.quality-1,show:()=>g.quality<10},
+{id:'press',name:'Kleine Schneidemaschine',desc:'Produziert automatisch 0,25 Beläge pro Sekunde.',cost:160,buy:()=>g.auto+=.25,owned:()=>Math.round(g.auto*4),show:()=>g.auto<8},
+{id:'ads',name:'Kleine Werbekampagne',desc:'Mehr Leute entdecken Adam’s Spin Pro.',cost:220,buy:()=>g.marketing++,owned:()=>g.marketing,show:()=>g.marketing<10},
+{id:'staff',name:'Aushilfe einstellen',desc:'Hilft beim Herstellen: +0,8 Beläge pro Sekunde.',cost:450,buy:()=>g.workers++,owned:()=>g.workers,show:()=>g.workers<20},
+{id:'price',name:'Premium-Verpackung',desc:'Du kannst den Belag für mehr Geld verkaufen.',cost:300,buy:()=>g.price+=5,owned:()=>Math.round((g.price-25)/5),show:()=>g.price<150}
 ];
 const cost=(base,n)=>Math.floor(base*Math.pow(1.65,n));
 function log(t){g.logs.unshift(t);g.logs=g.logs.slice(0,35)}
@@ -77,7 +77,7 @@ function fmt(n){return n>=1000000?(n/1000000).toFixed(2)+' Mio.':n>=1000?(n/1000
 function money(n){return '€'+fmt(n)}
 function production(){return (g.auto+g.workers*.8+(g.father?g.fatherLevel*.65:0))*(g.researchProduction?1.2:1)*(g.eventType==="production"&&g.eventUntil>Date.now()?1.5:1)}
 function demand(){return Math.max(0,1+g.marketing*.5+g.fatherLevel*.25)}
-function saleValue(){return g.price*(g.researchFormula?1.1:1)*(g.eventType==='hype'&&g.eventUntil>Date.now()?1.5:1)}
+function saleValue(){let p=productLines.find(x=>x.id===g.activeProduct)||productLines[0];return g.price*p.multiplier*(g.researchFormula?1.1:1)*(g.eventType==='hype'&&g.eventUntil>Date.now()?1.5:1)}
 function autoSellRate(){return g.autoSell*(g.researchMarket?1.2:1)*(g.eventType==='rush'&&g.eventUntil>Date.now()?1.8:1)}
 function sellAmount(requested){let amount=Math.min(Math.floor(g.stock),requested);if(amount<1){toast('Du hast keine Beläge auf Lager. Stelle erst welche her!');return}g.stock-=amount;let before=g.sold;g.sold+=amount;let earned=amount*saleValue();g.money+=earned;g.totalEarned+=earned;if(before<1&&g.sold>=1)note('Dein erster Kunde kauft einen Belag! Adam kann es kaum glauben.');else if(before<10&&g.sold>=10)note('Zehn verkaufte Beläge! Das spricht sich langsam herum.');else if(before<50&&g.sold>=50)note('50 Verkäufe! Vielleicht ist das mehr als nur ein Hobby.');else render()}
 function sellOne(){sellAmount(g.saleBatch)}
@@ -99,6 +99,54 @@ upgrades.push(
 {id:'bulkSell',name:'Verkauf in größeren Paketen',desc:'Verkaufe mehrere Beläge mit einem Klick.',cost:350,buy:()=>{g.saleBatchLevel++;g.saleBatch=batchLevels[g.saleBatchLevel]},owned:()=>g.saleBatchLevel,show:()=>g.saleBatchLevel<batchLevels.length-1},
 {id:'autoSell',name:'Automatischer Versand',desc:'Verkauft Lagerbestand selbstständig.',cost:700,buy:()=>{g.autoSellLevel++;g.autoSell=autoLevels[g.autoSellLevel]},owned:()=>g.autoSellLevel,show:()=>g.autoSellLevel<autoLevels.length-1}
 );
+
+const productLines=[
+{id:'spin',name:"Adam's Spin Pro",desc:'Der zuverlässige Allrounder für jeden Spielertyp.',multiplier:1,need:0,cost:0},
+{id:'control',name:'Spin Pro Control',desc:'Mehr Kontrolle für technisch starke Spieler.',multiplier:1.45,need:250,cost:2500},
+{id:'speed',name:'Spin Pro Turbo',desc:'Offensiver Belag für kompromisslose Angriffe.',multiplier:1.9,need:600,cost:7500},
+{id:'power',name:'Spin Pro Vortex',desc:'Premium-Belag mit enormem Tempo und Spin.',multiplier:2.6,need:1500,cost:22000},
+{id:'carbon',name:'Spin Pro Carbon X',desc:'Carbon-Edition für ambitionierte Turnierspieler.',multiplier:3.8,need:3500,cost:65000},
+{id:'legend',name:'Spin Pro Legend',desc:'Limitierte Profi-Serie. Adams bisher größter Wurf.',multiplier:5.5,need:8000,cost:180000}
+];
+const achievements=[
+{id:'first',name:'Der Anfang',desc:'Verkaufe deinen ersten Belag.',metric:'sold',need:1,reward:50},
+{id:'twenty',name:'Mundpropaganda',desc:'Verkaufe 20 Beläge.',metric:'sold',need:20,reward:150},
+{id:'hundred',name:'Kleiner Hersteller',desc:'Verkaufe 100 Beläge.',metric:'sold',need:100,reward:450},
+{id:'quarter',name:'Eine eigene Marke',desc:'Erreiche 250 Verkäufe.',metric:'sold',need:250,reward:900},
+{id:'fivehundred',name:'Vereins-Liebling',desc:'Verkaufe 500 Beläge.',metric:'sold',need:500,reward:1800},
+{id:'thousand',name:'Vierstellig',desc:'Verkaufe 1.000 Beläge.',metric:'sold',need:1000,reward:4000},
+{id:'fivek',name:'Regionale Marke',desc:'Verkaufe 5.000 Beläge.',metric:'sold',need:5000,reward:18000},
+{id:'tenk',name:'Tischtennis-Gigant',desc:'Verkaufe 10.000 Beläge.',metric:'sold',need:10000,reward:50000},
+{id:'factory',name:'Fabrikant',desc:'Stelle 10.000 Beläge her.',metric:'made',need:10000,reward:15000},
+{id:'million',name:'Umsatzmaschine',desc:'Erziele €1.000.000 Gesamtumsatz.',metric:'totalEarned',need:1000000,reward:30000}
+];
+function renderProducts(){
+ const el=$('products');if(!el)return;
+ el.innerHTML=productLines.map(p=>{
+ const owned=g.ownedProducts.includes(p.id),active=g.activeProduct===p.id,unlocked=g.sold>=p.need;
+ const label=owned?(active?'Aktiv':'Auswählen'):(unlocked?money(p.cost):'Ab '+fmt(p.need)+' Verkäufen');
+ const disabled=active||(!owned&&(!unlocked||g.money<p.cost));
+ return '<div class="item"><div style="flex:1"><b>'+p.name+'</b><small>'+p.desc+'</small><small>'+money(g.price*p.multiplier)+' pro Stück · '+(owned?'Freigeschaltet':unlocked?'Entwicklung verfügbar':'Noch '+fmt(p.need-g.sold)+' Verkäufe')+'</small></div><button data-product="'+p.id+'" '+(disabled?'disabled':'')+'>'+label+'</button></div>';
+ }).join('');
+}
+function chooseProduct(id){
+ const p=productLines.find(x=>x.id===id);if(!p)return;
+ if(g.ownedProducts.includes(id)){g.activeProduct=id;note(p.name+' ist jetzt deine aktive Produktlinie.');return}
+ if(g.sold<p.need||g.money<p.cost)return;
+ g.money-=p.cost;g.ownedProducts.push(id);g.activeProduct=id;note('Neue Produktlinie entwickelt: '+p.name+'!');
+}
+function renderAchievements(){
+ const el=$('achievements');if(!el)return;
+ el.innerHTML=achievements.map(a=>{
+ const value=g[a.metric],done=value>=a.need,claimed=g.claimedAchievements.includes(a.id);
+ return '<div class="item"><div style="flex:1"><b>'+a.name+'</b><small>'+a.desc+'</small><small>'+fmt(Math.min(value,a.need))+' / '+fmt(a.need)+' · Prämie: '+money(a.reward)+'</small><div class="progress"><div style="width:'+Math.min(100,value/a.need*100)+'%"></div></div></div><button data-achievement="'+a.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?'Erhalten':done?'Abholen':'Offen')+'</button></div>';
+ }).join('');
+}
+function claimAchievement(id){
+ const a=achievements.find(x=>x.id===id);if(!a||g.claimedAchievements.includes(id)||g[a.metric]<a.need)return;
+ g.claimedAchievements.push(id);g.money+=a.reward;g.totalEarned+=a.reward;note('Erfolg "'+a.name+'" abgeschlossen! '+money(a.reward)+' erhalten.');
+}
+
 const researchItems=[
 {id:'researchFormula',name:'Neue Gummimischung',desc:'Erhöht den Verkaufspreis dauerhaft um 10%.',cost:1800},
 {id:'researchProduction',name:'Optimierter Produktionsablauf',desc:'Steigert die gesamte Produktion dauerhaft um 20%.',cost:2600},
@@ -133,6 +181,8 @@ function maybeEvent(now){
 function render(){
 renderContracts();
 renderResearch();
+renderProducts();
+renderAchievements();
 renderEvent();
 $('money').textContent=money(g.money);$('sold').textContent=fmt(g.sold);$('stock').textContent=fmt(g.stock);$('priceLabel').textContent=money(g.price);$('rate').textContent=fmt(production())+' / Sek.';
 $('businessText').textContent=g.sold===0?'Du hast eine Idee, ein paar Beläge und große Pläne. Jetzt fehlt nur noch der erste Kunde.':`Dein Geschäft wächst. Bisher hast du ${fmt(g.made)} Beläge hergestellt und ${fmt(g.sold)} verkauft.`;
@@ -143,7 +193,7 @@ $('upgrades').innerHTML=upgrades.filter(u=>u.show()).map(u=>{let n=u.owned(),c=c
 $('father').innerHTML=!g.father?`<div class="product"><div class="rubber" style="background:radial-gradient(circle at 35% 30%,#f4d19b,#a96d38 65%,#51351e)">👨</div><div><b>Hoang, Adams Vater</b><div class="muted">Er kennt sich mit Organisation und Einkauf aus. Vielleicht kann er Adam unterstützen.</div></div></div><p>Hoang kann einsteigen, sobald du <b>€650</b> angespart hast.</p><button class="primary" data-father ${g.money<650?'disabled':''}>Hoang um Hilfe bitten · €650</button>`:`<div class="product"><div class="rubber" style="background:radial-gradient(circle at 35% 30%,#f4d19b,#a96d38 65%,#51351e)">👨</div><div><b>Hoang hilft im Betrieb</b><div class="muted">„Wir machen das Schritt für Schritt, Adam.“</div></div></div><p>Hoang unterstützt die Produktion mit <b>${fmt(g.fatherLevel*.65)} Belägen/Sek.</b></p><div class="item"><div><b>Mehr Verantwortung übertragen</b><small>Hoang baut Einkauf und Abläufe weiter aus. Stufe ${g.fatherLevel}</small></div><button data-dad ${g.money<cost(900,g.fatherLevel-1)?'disabled':''}>${money(cost(900,g.fatherLevel-1))}</button></div>`;
 $('log').innerHTML=g.logs.map(x=>`<div>${x}</div>`).join('')||'<p>Noch ist es ruhig. Der erste Verkauf wird hier festgehalten.</p>';
 }
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buyUpgrade(b.dataset.buy);if(b.dataset.research)buyResearch(b.dataset.research);if(b.dataset.claim!==undefined)claimContract(Number(b.dataset.claim));if(b.hasAttribute('data-father'))hireFather();if(b.hasAttribute('data-dad'))fatherUpgrade();if(b.dataset.tab){tab=b.dataset.tab;['shop','family','log','contracts','research'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab').forEach(x=>x.style.background=x.dataset.tab===tab?'#435b80':'');}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buyUpgrade(b.dataset.buy);if(b.dataset.research)buyResearch(b.dataset.research);if(b.dataset.product)chooseProduct(b.dataset.product);if(b.dataset.achievement)claimAchievement(b.dataset.achievement);if(b.dataset.claim!==undefined)claimContract(Number(b.dataset.claim));if(b.hasAttribute('data-father'))hireFather();if(b.hasAttribute('data-dad'))fatherUpgrade();if(b.dataset.tab){tab=b.dataset.tab;['shop','family','log','contracts','research','products','achievements'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab').forEach(x=>x.style.background=x.dataset.tab===tab?'#435b80':'');}});
 $('makeBtn').addEventListener('click',make);$('sellBtn').addEventListener('click',sellOne);$('saveBtn').addEventListener('click',save);$('clearLog').addEventListener('click',()=>{g.logs=[];render()});
 load();render();
 let last=Date.now();setInterval(()=>{let now=Date.now(),dt=Math.min(5,(now-last)/1000);last=now;let amount=production()*dt;if(amount>0){g.stock+=amount;g.made+=amount}let soldNow=Math.min(g.stock,autoSellRate()*dt);if(soldNow>0){g.stock-=soldNow;g.sold+=soldNow;let income=soldNow*saleValue();g.money+=income;g.totalEarned+=income}maybeEvent(now);progress();render();if(Math.random()<.03){localStorage.setItem('adamRubberSave',JSON.stringify({...g,last:Date.now()}))}},1000);
