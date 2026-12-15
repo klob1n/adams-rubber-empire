@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111827"><title>Adam's Rubber Empire</title>
+<style>
+:root{--bg:#0d1220;--panel:#171f32;--panel2:#202b43;--line:#34435f;--text:#eef3ff;--muted:#a9b6ce;--gold:#ffd166;--green:#67e8a5;--blue:#6dd5fa;--pink:#f5a3c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26395e 0,#111827 48%,#090e18 100%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1100px;margin:auto;padding:20px 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(23px,5vw,34px);margin:0;letter-spacing:-.04em}header small{color:var(--muted)}
+button{border:1px solid #536585;background:linear-gradient(180deg,#344666,#263550);color:white;border-radius:12px;padding:11px 14px;font-weight:750;font-size:14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}button.primary{background:linear-gradient(110deg,#f6bd55,#f08b4c);color:#281b0b;border:0}
+button:disabled{opacity:.42;cursor:not-allowed}
+main{max-width:1100px;margin:auto;padding:10px 18px 35px;display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+.panel{background:linear-gradient(145deg,#1b263b,#131c2d);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 35px #0003}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#0d1525;border:1px solid #2b3a56;border-radius:13px;padding:10px}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font-size:clamp(17px,3vw,23px);font-variant-numeric:tabular-nums}
+.product{display:flex;gap:15px;align-items:center;padding:15px;background:linear-gradient(130deg,#263a57,#19263e);border:1px solid #405575;border-radius:16px;margin:12px 0}
+.rubber{width:84px;height:84px;flex:0 0 84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8294,#a81f45 60%,#4c1026);border:7px solid #d5c6a9;box-shadow:inset 0 0 0 3px #66172d,0 8px 18px #0006;display:grid;place-items:center;font-size:24px}
+.product h2{margin:0 0 4px;font-size:19px}.muted{color:var(--muted)}.bigbutton{width:100%;padding:16px;font-size:17px;margin-top:8px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sectionhead h2{margin:0;font-size:18px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff12}
+.item:first-of-type{border-top:0}.item b{display:block}.item small{color:var(--muted);display:block}.item button{white-space:nowrap;min-width:105px}
+.story{min-height:132px;color:#dce6fa}.story strong{color:var(--gold)}.log{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted)}
+.log div{padding:8px 10px;background:#0d1525;border-radius:9px;border-left:3px solid #526b94}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1}
+.hidden{display:none!important}.progress{height:8px;background:#0b1322;border-radius:20px;overflow:hidden;margin-top:8px}.progress div{height:100%;background:linear-gradient(90deg,#63d6ff,#9a8bff);width:0}
+footer{max-width:1100px;margin:0 auto;padding:0 18px 30px;color:#71819f;font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#263650;border:1px solid #536585;padding:10px 15px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:8px 12px 25px}header{padding:15px 12px 8px}.stats{grid-template-columns:repeat(3,1fr)}.panel{padding:14px}.product{gap:12px}.rubber{width:68px;height:68px;flex-basis:68px}}
+</style></head>
+<body>
+<header><div><h1>Adam's Rubber Empire</h1><small>Vom ersten Belag zum Tischtennis-Imperium</small></div><button id="saveBtn">💾 Speichern</button></header>
+<main>
+<section class="panel">
+ <div class="stats">
+  <div class="stat"><span>Geld</span><b id="money">€0</b></div>
+  <div class="stat"><span>Beläge verkauft</span><b id="sold">0</b></div>
+  <div class="stat"><span>Lagerbestand</span><b id="stock">0</b></div>
+ </div>
+ <div class="product"><div class="rubber">🏓</div><div><h2>Adam's Spin Pro</h2><div class="muted">Dein erster eigener Tischtennisbelag.</div><div style="margin-top:5px">Verkaufspreis: <b id="priceLabel">€25</b></div></div></div>
+ <div class="sectionhead"><h2>Dein kleines Geschäft</h2><span class="muted" id="rate">0 / Sek.</span></div>
+ <p class="muted" id="businessText">Du hast eine Idee, ein paar Beläge und große Pläne. Jetzt fehlt nur noch der erste Kunde.</p>
+ <button class="primary bigbutton" id="makeBtn">Belag herstellen <span> (+1)</span></button>
+ <button class="bigbutton" id="sellBtn">Einen Belag verkaufen</button>
+ <div class="progress"><div id="demandBar"></div></div><small class="muted" id="demandText">Kundennachfrage: wartet auf deinen ersten Verkauf</small>
+ <div style="margin-top:17px"><div class="sectionhead"><h2>Story</h2><span class="muted" id="chapter">Kapitel 1</span></div><div class="story" id="story"></div></div>
+</section>
+<section class="panel">
+ <div class="tabs"><button class="tab" data-tab="shop">Verbesserungen</button><button class="tab" data-tab="family">Familie</button><button class="tab" data-tab="log">Nachrichten</button></div>
+ <div id="shopTab"><div class="sectionhead"><h2>Investiere in dein Geschäft</h2><span class="muted">Upgrades</span></div><div id="upgrades"></div></div>
+ <div id="familyTab" class="hidden"><div class="sectionhead"><h2>Familienhilfe</h2><span class="muted">Gemeinsam stärker</span></div><div id="father"></div></div>
+ <div id="logTab" class="hidden"><div class="sectionhead"><h2>Was bisher geschah</h2><button id="clearLog">Leeren</button></div><div class="log" id="log"></div></div>
+</section>
+</main>
+<footer>Dein Spielstand wird automatisch auf diesem Gerät und in diesem Browser gespeichert. Für einen Gerätewechsel nutze später einen Export-Spielstand.</footer><div id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fresh=()=>({money:35,stock:0,sold:0,made:0,price:25,quality:1,auto:0,workers:0,marketing:0,father:false,fatherLevel:0,chapter:1,logs:[],last:Date.now(),totalEarned:0});
+let g=fresh(),tab='shop',toastTimer;
+const upgrades=[
+{id:'mat',name:'Besseres Rohmaterial',desc:'Jeder Klick stellt 2 Beläge her.',cost:80,buy:()=>g.quality++,owned:()=>g.quality-1,show:()=>g.quality<5},
+{id:'press',name:'Kleine Schneidemaschine',desc:'Produziert automatisch 0,25 Beläge pro Sekunde.',cost:160,buy:()=>g.auto+=.25,owned:()=>Math.round(g.auto*4),show:()=>g.auto<3},
+{id:'ads',name:'Kleine Werbekampagne',desc:'Mehr Leute entdecken Adam’s Spin Pro.',cost:220,buy:()=>g.marketing++,owned:()=>g.marketing,show:()=>g.marketing<5},
+{id:'staff',name:'Aushilfe einstellen',desc:'Hilft beim Herstellen: +0,8 Beläge pro Sekunde.',cost:450,buy:()=>g.workers++,owned:()=>g.workers,show:()=>g.workers<8},
+{id:'price',name:'Premium-Verpackung',desc:'Du kannst den Belag für mehr Geld verkaufen.',cost:300,buy:()=>g.price+=5,owned:()=>Math.round((g.price-25)/5),show:()=>g.price<60}
+];
+const cost=(base,n)=>Math.floor(base*Math.pow(1.65,n));
+function log(t){g.logs.unshift(t);g.logs=g.logs.slice(0,35)}
+function note(t){log(t);toast(t);render()}
+function toast(t){let el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)}
+function save(){g.last=Date.now();localStorage.setItem('adamRubberSave',JSON.stringify(g));toast('Spielstand gespeichert.')}
+function load(){try{let raw=localStorage.getItem('adamRubberSave');if(raw){let x=JSON.parse(raw);g={...fresh(),...x};let elapsed=Math.min(8*60*60,Math.max(0,(Date.now()-(x.last||Date.now()))/1000));let produced=elapsed*production();g.stock+=produced;g.made+=produced;if(produced>0)log(`Während deiner Pause wurden ${fmt(produced)} Beläge hergestellt.`)}}catch(e){g=fresh()}}
+function fmt(n){return n>=1000000?(n/1000000).toFixed(2)+' Mio.':n>=1000?(n/1000).toFixed(1)+'k':Number(n).toFixed(n<10?1:0)}
+function money(n){return '€'+fmt(n)}
+function production(){return g.auto+g.workers*.8+(g.father?g.fatherLevel*.65:0)}
+function demand(){return Math.max(0,1+g.marketing*.5+g.fatherLevel*.25)}
+function sellOne(){if(g.stock<1){toast('Du hast keine Beläge auf Lager. Stelle erst welche her!');return}g.stock--;g.sold++;let earned=g.price;g.money+=earned;g.totalEarned+=earned;if(g.sold===1)note('Dein erster Kunde kauft einen Belag! Adam kann es kaum glauben.');else if(g.sold===10)note('Zehn verkaufte Beläge! Das spricht sich langsam herum.');else if(g.sold===50)note('50 Verkäufe! Vielleicht ist das mehr als nur ein Hobby.');else render()}
+function make(){let amount=g.quality;g.stock+=amount;g.made+=amount;render()}
+function buyUpgrade(id){let u=upgrades.find(x=>x.id===id),n=u.owned(),price=cost(u.cost,n);if(g.money<price)return;g.money-=price;u.buy();note(`${u.name} gekauft.`)}
+function hireFather(){if(g.father)return;let price=650;if(g.money<price)return;g.money-=price;g.father=true;g.fatherLevel=1;note('Hoang kommt vorbei. „Adam, du hast eine gute Idee. Ich helfe dir, das Ganze richtig aufzuziehen.“');}
+function fatherUpgrade(){let price=cost(900,g.fatherLevel-1);if(g.money<price)return;g.money-=price;g.fatherLevel++;note(`Hoang übernimmt mehr Verantwortung. Seine Hilfe bringt jetzt ${fmt(g.fatherLevel*.65)} Beläge pro Sekunde.`)}
+function progress(){let n=g.sold,chapter=n>=250?4:n>=75?3:n>=20?2:1;if(chapter>g.chapter){g.chapter=chapter;if(chapter===2)note('Kapitel 2: Die ersten Stammkunden. Adam merkt, dass Qualität und Zuverlässigkeit entscheidend sind.');if(chapter===3)note('Kapitel 3: Das Geschäft wächst. Hoang schlägt vor, die Produktion zu professionalisieren.');if(chapter===4)note('Kapitel 4: Eine echte Marke. Adam’s Spin Pro ist in der lokalen Tischtennis-Szene angekommen.')} }
+function story(){let n=g.sold;if(n>=250)return '<strong>Kapitel 4: Eine eigene Marke.</strong><br>Adam verkauft nicht mehr nur einzelne Beläge. Sein Name ist in der Tischtennishalle bekannt. Hoang hilft bei den nächsten großen Entscheidungen. Das Imperium beginnt gerade erst.';if(n>=75)return '<strong>Kapitel 3: Wachstum.</strong><br>Die Bestellungen kommen regelmäßiger. Hoang sieht Potenzial und bietet an, bei Einkauf und Produktion mit anzupacken.';if(n>=20)return '<strong>Kapitel 2: Mundpropaganda.</strong><br>Ein paar Spieler empfehlen den Spin Pro weiter. Adam überlegt, wie er mehr Beläge herstellen kann, ohne die Qualität zu verlieren.';return '<strong>Kapitel 1: Die Idee.</strong><br>Adam möchte eigene Tischtennisbeläge verkaufen. Der erste Prototyp liegt bereit. Jeder verkaufte Belag bringt ihn seinem Traum ein Stück näher.'}
+function render(){
+$('money').textContent=money(g.money);$('sold').textContent=fmt(g.sold);$('stock').textContent=fmt(g.stock);$('priceLabel').textContent=money(g.price);$('rate').textContent=fmt(production())+' / Sek.';
+$('businessText').textContent=g.sold===0?'Du hast eine Idee, ein paar Beläge und große Pläne. Jetzt fehlt nur noch der erste Kunde.':`Dein Geschäft wächst. Bisher hast du ${fmt(g.made)} Beläge hergestellt und ${fmt(g.sold)} verkauft.`;
+$('makeBtn').innerHTML=`Belag herstellen (+${g.quality})`;$('sellBtn').textContent=`Einen Belag verkaufen (${money(g.price)})`;$('sellBtn').disabled=g.stock<1;
+$('story').innerHTML=story();$('chapter').textContent='Kapitel '+g.chapter;
+$('demandBar').style.width=Math.min(100,(g.sold%25)/25*100)+'%';$('demandText').textContent=g.sold<1?'Kundennachfrage: wartet auf deinen ersten Verkauf':`Kundenreichweite: ${fmt(demand()*10)}% · nächste Story-Entwicklung bei ${g.chapter===1?20:g.chapter===2?75:250} Verkäufen`;
+$('upgrades').innerHTML=upgrades.filter(u=>u.show()).map(u=>{let n=u.owned(),c=cost(u.cost,n);return `<div class="item"><div><b>${u.name}</b><small>${u.desc}<br>Besitzt: ${n}</small></div><button ${g.money<c?'disabled':''} data-buy="${u.id}">${money(c)}</button></div>`}).join('')||'<p class="muted">Alle Verbesserungen dieser Stufe gekauft. Weiter verkaufen!</p>';
+$('father').innerHTML=!g.father?`<div class="product"><div class="rubber" style="background:radial-gradient(circle at 35% 30%,#f4d19b,#a96d38 65%,#51351e)">👨</div><div><b>Hoang, Adams Vater</b><div class="muted">Er kennt sich mit Organisation und Einkauf aus. Vielleicht kann er Adam unterstützen.</div></div></div><p>Hoang kann einsteigen, sobald du <b>€650</b> angespart hast.</p><button class="primary" data-father ${g.money<650?'disabled':''}>Hoang um Hilfe bitten · €650</button>`:`<div class="product"><div class="rubber" style="background:radial-gradient(circle at 35% 30%,#f4d19b,#a96d38 65%,#51351e)">👨</div><div><b>Hoang hilft im Betrieb</b><div class="muted">„Wir machen das Schritt für Schritt, Adam.“</div></div></div><p>Hoang unterstützt die Produktion mit <b>${fmt(g.fatherLevel*.65)} Belägen/Sek.</b></p><div class="item"><div><b>Mehr Verantwortung übertragen</b><small>Hoang baut Einkauf und Abläufe weiter aus. Stufe ${g.fatherLevel}</small></div><button data-dad ${g.money<cost(900,g.fatherLevel-1)?'disabled':''}>${money(cost(900,g.fatherLevel-1))}</button></div>`;
+$('log').innerHTML=g.logs.map(x=>`<div>${x}</div>`).join('')||'<p>Noch ist es ruhig. Der erste Verkauf wird hier festgehalten.</p>';
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.buy)buyUpgrade(b.dataset.buy);if(b.hasAttribute('data-father'))hireFather();if(b.hasAttribute('data-dad'))fatherUpgrade();if(b.dataset.tab){tab=b.dataset.tab;['shop','family','log'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab').forEach(x=>x.style.background=x.dataset.tab===tab?'#435b80':'');}});
+$('makeBtn').addEventListener('click',make);$('sellBtn').addEventListener('click',sellOne);$('saveBtn').addEventListener('click',save);$('clearLog').addEventListener('click',()=>{g.logs=[];render()});
+load();render();
+let last=Date.now();setInterval(()=>{let now=Date.now(),dt=Math.min(5,(now-last)/1000);last=now;let amount=production()*dt;if(amount>0){g.stock+=amount;g.made+=amount}progress();render();if(Math.random()<.03){localStorage.setItem('adamRubberSave',JSON.stringify({...g,last:Date.now()}))}},1000);
+window.addEventListener('beforeunload',()=>localStorage.setItem('adamRubberSave',JSON.stringify({...g,last:Date.now()})));
+})();
+</script></body></html>
