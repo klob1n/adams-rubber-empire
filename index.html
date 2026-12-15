@@ -77,7 +77,8 @@ function fmt(n){return n>=1000000?(n/1000000).toFixed(2)+' Mio.':n>=1000?(n/1000
 function money(n){return '€'+fmt(n)}
 function production(){return (g.auto+g.workers*.8+(g.father?g.fatherLevel*.65:0))*(g.researchProduction?1.2:1)*(g.eventType==="production"&&g.eventUntil>Date.now()?1.5:1)}
 function demand(){return Math.max(0,1+g.marketing*.5+g.fatherLevel*.25)}
-function saleValue(){return g.price*(g.researchFormula?1.1:1)*(g.eventType==='hype'&&g.eventUntil>Date.now()?1.5:1)}\nfunction autoSellRate(){return g.autoSell*(g.researchMarket?1.2:1)}
+function saleValue(){return g.price*(g.researchFormula?1.1:1)*(g.eventType==='hype'&&g.eventUntil>Date.now()?1.5:1)}
+function autoSellRate(){return g.autoSell*(g.researchMarket?1.2:1)}
 function sellAmount(requested){let amount=Math.min(Math.floor(g.stock),requested);if(amount<1){toast('Du hast keine Beläge auf Lager. Stelle erst welche her!');return}g.stock-=amount;let before=g.sold;g.sold+=amount;let earned=amount*saleValue();g.money+=earned;g.totalEarned+=earned;if(before<1&&g.sold>=1)note('Dein erster Kunde kauft einen Belag! Adam kann es kaum glauben.');else if(before<10&&g.sold>=10)note('Zehn verkaufte Beläge! Das spricht sich langsam herum.');else if(before<50&&g.sold>=50)note('50 Verkäufe! Vielleicht ist das mehr als nur ein Hobby.');else render()}
 function sellOne(){sellAmount(g.saleBatch)}
 function make(){let amount=g.quality;g.stock+=amount;g.made+=amount;render()}
