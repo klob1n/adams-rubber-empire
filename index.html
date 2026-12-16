@@ -118,6 +118,7 @@ body.cotton-era .cotton-hud .item{border-color:#a6d3a01f}
 @media(max-width:900px){.cotton-hud{grid-template-columns:1fr}.cotton-hud .cotton-main{position:relative!important;top:auto!important}body.cotton-era main{padding:10px 14px 30px}body.cotton-era header{padding:18px 14px 10px}}
 @media(max-width:520px){.cotton-hud .panel{padding:14px}.cotton-tabs{top:4px}}
 
+body.cotton-era .cotton-hud .cotton-tabs{display:flex!important}
 /* Baumwoll-Ära: eigenständiger Vollbild-Spielmodus */
 body.cotton-era .ticker,body.cotton-era footer,body.cotton-era main>.panel:first-child{display:none!important}
 body.cotton-era header{max-width:none;padding:18px clamp(16px,4vw,56px);background:rgba(8,13,24,.82);border-bottom:1px solid #354968}
@@ -412,7 +413,7 @@ renderResearch();
 renderProducts();
 renderAchievements();renderTeam();renderCampaign();renderCotton();
 renderEvent();
-$('money').textContent=money(g.money);$('sold').textContent=fmt(g.sold);$('stock').textContent=fmt(g.stock);$('priceLabel').textContent=money(saleValue());const activeLine=productLines.find(x=>x.id===g.activeProduct)||productLines[0];document.querySelector('.product h2').textContent=activeLine.name;$('rate').textContent=fmt(production())+' / Sek.';
+$('money').textContent=money(g.money);$('sold').textContent=fmt(g.sold);$('stock').textContent=fmt(g.stock);$('priceLabel').textContent=money(saleValue());const activeLine=productLines.find(x=>x.id===g.activeProduct)||productLines[0];document.querySelector('main>section.panel .product h2').textContent=activeLine.name;$('rate').textContent=fmt(production())+' / Sek.';
 $('businessText').textContent=g.sold===0?'Du hast eine Idee, ein paar Beläge und große Pläne. Jetzt fehlt nur noch der erste Kunde.':`Dein Geschäft wächst. Bisher hast du ${fmt(g.made)} Beläge hergestellt und ${fmt(g.sold)} verkauft.`;
 const clickSellAmount=Math.max(g.saleBatch,Math.ceil(g.saleBatch*Math.min(3,demand())));$('makeBtn').innerHTML=`Belag herstellen (+${g.quality})`;$('sellBtn').textContent=`Bis zu ${fmt(clickSellAmount)} Beläge verkaufen (${money(saleValue())} / Stück)`;$('sellInfo').textContent=`Verkauf pro Klick: ${fmt(clickSellAmount)} · Automatischer Verkauf: ${fmt(autoSellRate())} / Sek. (max. 105% der Produktion)`;$('sellBtn').disabled=g.stock<1;
 $('story').innerHTML=story();$('chapter').textContent='Kapitel '+g.chapter;
