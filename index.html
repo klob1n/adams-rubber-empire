@@ -311,7 +311,7 @@ function maybeEvent(now){
 }
 
 function render(){
-if(g.timeTravel){document.body.classList.add('cotton-era');$('subtitle').textContent='Eine neue Zeit. Ein neues Imperium.';}
+if(g.timeTravel){document.body.classList.add('cotton-era');$('subtitle').textContent='Eine neue Zeit. Ein neues Imperium.';['shop','family','log','contracts','research','products','achievements','team','campaign','cotton'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!=='cotton'));tab='cotton';}
 renderContracts();
 renderResearch();
 renderProducts();
