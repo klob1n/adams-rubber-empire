@@ -225,7 +225,7 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
   <section class="hub-group"><div class="hub-group-head"><div><span class="portal-kicker">SPIELEN</span><h2>Spiele</h2></div><span class="hub-group-note">2 SPIELE</span></div>
     <div class="hub-grid" id="hubGameGrid">
       <button class="hub-tile hub-featured" data-search="adam rubber empire tycoon browsergame" onclick="portalOpen('game')"><span class="hub-tile-icon">🏭</span><span class="hub-tile-type">DEIN ORIGINAL</span><strong>Adam’s Rubber Empire</strong><small>Dein eigenes Tycoon-Spiel</small><span class="hub-tile-action">Spielen ↗</span></button>
-      <button class="hub-tile game-card" data-search="geometry dash webport rhythmus platformer" onclick="window.open('https://ale7208.itch.io/geometry-dash-webport','_blank','noopener')"><span class="hub-tile-icon">🔷</span><span class="hub-tile-type">RHYTHMUS · PLATTFORMER</span><strong>Geometry Dash Webport</strong><small>Geometry Dash 2.2091 direkt im Browser. Öffnet die alternative Spielseite.</small><span class="hub-tile-action">Jetzt spielen ↗</span></button>
+      <button class="hub-tile game-card" data-search="geometry dash webport rhythmus platformer" onclick="openPackGame('geometry')"><span class="hub-tile-icon">🔷</span><span class="hub-tile-type">RHYTHMUS · PLATTFORMER</span><strong>Geometry Dash</strong><small>Direkt hier im Hub spielen, ohne die Website zu verlassen.</small><span class="hub-tile-action">Im Hub spielen ↓</span></button>
     </div>
   </section>
   <section class="hub-group"><div class="hub-group-head"><div><span class="portal-kicker">ALLTAG</span><h2>Tools & Services</h2></div><span class="hub-group-note">3 BEREICHE</span></div>
@@ -240,10 +240,10 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
 <div id="portalFeature" class="portal-feature hidden">
   <div class="feature-nav"><button onclick="portalHome()">← Zur Startseite</button><span id="featureCrumb">FEATURE</span></div>
   <section id="featureGames" class="feature-content hidden">
-    <div class="game-library-head"><div><span class="portal-kicker">GEOMETRY DASH WEBPORT</span><h1 id="packGameTitle">Spielebibliothek</h1><p>Ein vollwertiger Geometry-Dash-Webport direkt im Hub. Für weitere Spiele kommen nur Titel zurück, die tatsächlich funktionieren.</p></div><button class="game-back" onclick="showGameLibrary()">← Alle Spiele</button></div>
-    <div id="gameLibraryNotice" class="game-source-note">Quelle: <a href="https://github.com/Ale7208/Geometry-Dash-Webport" target="_blank" rel="noopener">Ale7208 / Geometry-Dash-Webport</a>. Der Webport wird vom offiziellen Projekt-Host geladen. <a href="https://ale7208.itch.io/geometry-dash-webport" target="_blank" rel="noopener">Falls der eingebettete Modus Probleme macht: separat öffnen ↗</a></div>
-    <div id="packGameFrameWrap" class="pack-game-frame-wrap hidden"><div class="pack-game-toolbar"><button onclick="showGameLibrary()">← Spielebibliothek</button><span id="packGameNow">SPIEL</span><a href="https://ale7208.itch.io/geometry-dash-webport" target="_blank" rel="noopener">In neuem Tab öffnen ↗</a><button onclick="reloadPackGame()">Neu laden ↻</button></div><iframe id="packGameFrame" title="Browsergame" loading="eager" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; pointer-lock" referrerpolicy="no-referrer"></iframe></div>
-    <div id="packGameLibrary" class="pack-game-library"></div>
+    <div class="game-library-head"><div><span class="portal-kicker">SPIELEN IM PERSONAL HUB</span><h1 id="packGameTitle">Geometry Dash</h1><p>Das Spiel läuft direkt in diesem Bereich. Du bleibst auf Adam’s Rubber Empire.</p></div><button class="game-back" onclick="portalHome()">← Zur Startseite</button></div>
+    <div id="gameLibraryNotice" class="game-source-note">Geometry Dash Webport · Version 2.2091</div>
+    <div id="packGameFrameWrap" class="pack-game-frame-wrap"><div class="pack-game-toolbar"><span id="packGameNow">GEOMETRY DASH</span><button onclick="reloadPackGame()">Neu laden ↻</button></div><iframe id="packGameFrame" title="Geometry Dash" loading="eager" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; pointer-lock" referrerpolicy="no-referrer"></iframe></div>
+    <div id="packGameLibrary" class="pack-game-library hidden"></div>
   </section>
   <section id="featureOffers" class="feature-content hidden">
     <div class="feature-heading"><div><span class="portal-kicker">DEIN MARKT IN NORF</span><h1>REWE Angebote</h1><p>REWE Fazli Erdogan-Zurikyan oHG · Lessingplatz 4, 41469 Neuss-Norf</p></div><div class="store-open"><span id="reweValidity">Angebote werden wöchentlich aktualisiert</span></div></div>
@@ -614,7 +614,7 @@ geometry:{title:'Geometry Dash Webport',external:'https://ale7208.itch.io/geomet
 };
 let activePackGame='';
 window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+g.icon+'</span><span class="portal-tag">'+g.tag+'</span><strong>'+g.title+'</strong><small>'+g.description+'</small><span class="hub-tile-action">Spielen ↗</span></button>').join('');};
-window.openPackGame=id=>{const g=packGames[id];if(!g)return;if($('portalFeature').classList.contains('hidden'))portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.add('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');$('packGameFrame').src=g.external;};
+window.openPackGame=id=>{const g=packGames[id];if(!g)return;portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.remove('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');if($('packGameFrame').src!==g.external)$('packGameFrame').src=g.external;};
 window.reloadPackGame=()=>{if(activePackGame)openPackGame(activePackGame)};
 
 // Load the latest REWE Norf offer snapshot produced by the weekly GitHub Action.
