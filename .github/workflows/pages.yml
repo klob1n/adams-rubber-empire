@@ -135,11 +135,10 @@ jobs:
                 for (var p = 0; p < prefixes.length; p++) {
                   for (var id = 0; id <= 1000; id++) {
                     var key = prefixes[p] + id;
-                    var entry = new RegExp('(<k>' + key + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');\n                    if (entry.test(body)) {');
-                    var entry = new RegExp('(<k>' + escaped + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
+                    var entry = new RegExp('(<k>' + key + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
                     if (entry.test(body)) {
                       body = body.replace(entry, '$1<t />');
-                    } else if (!new RegExp('<k>' + escaped + '<\\/k>').test(body)) {
+                    } else if (body.indexOf('<k>' + key + '</k>') === -1) {
                       body += '<k>' + key + '</k><t />';
                       added++;
                     }
