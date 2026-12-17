@@ -184,6 +184,13 @@ jobs:
 
           # No relay is configured yet. Start directly in offline mode instead
           # of waiting for a connection to a localhost relay on the player's PC.
+          # Retina displays can otherwise create a very large WebGL render buffer.
+          # Cap the default Geode buffer at 1280x720; an explicit ?res=... still overrides it.
+          old_resolution = 'if (smallGPU && height > 768) { width = Math.max(1, Math.round(width * 720 / height)); height = 720; }'
+          if html.count(old_resolution) != 1:
+              raise SystemExit("Could not find the expected Geode resolution rule exactly once")
+          html = html.replace(old_resolution, 'if (height > 720) { width = Math.max(1, Math.round(width * 720 / height)); height = 720; }')
+
           old_server = 'const GD_SERVER = ["http://127.0.0.1:8120/"];'
           if html.count(old_server) != 1:
               raise SystemExit("Could not find the expected Geode relay setting exactly once")
