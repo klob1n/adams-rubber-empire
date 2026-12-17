@@ -171,6 +171,40 @@ jobs:
               raise SystemExit("Missing Geometry Dash payload files: " + ", ".join(missing))
           print(f"Verified {len(paths)} Geometry Dash payload files")
           PY
+      - name: Bundle experimental Geode Webport
+        run: |
+          set -euo pipefail
+          mkdir -p games/geode
+          curl -fsSL https://raw.githubusercontent.com/Ale7208/Geode-Webport/main/index.html -o games/geode/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+
+          page = Path("games/geode/index.html")
+          html = page.read_text(encoding="utf-8")
+
+          # No relay is configured yet. Start directly in offline mode instead
+          # of waiting for a connection to a localhost relay on the player's PC.
+          old_server = 'const GD_SERVER = ["http://127.0.0.1:8120/"];'
+          if html.count(old_server) != 1:
+              raise SystemExit("Could not find the expected Geode relay setting exactly once")
+          html = html.replace(old_server, "const GD_SERVER = [];")
+
+          controls = r"""
+          <style>
+            #geode-hub-return{position:fixed;z-index:2147483647;top:10px;left:10px;display:flex;align-items:center;gap:9px;font:12px/1.2 system-ui,-apple-system,sans-serif;pointer-events:auto}
+            #geode-hub-return a{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #ffffff55;border-radius:10px;background:#111d;color:#fff;text-decoration:none;font-weight:800;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+            #geode-hub-return span{padding:7px 9px;border-radius:8px;background:#111b;color:#ffe58a}
+          </style>
+          <div id="geode-hub-return"><a href="../../">← Hub</a><span>GEODE 6 · EXPERIMENTELL</span></div>
+          """
+          if html.count("</body>") != 1:
+              raise SystemExit("Could not find the Geode page body closing tag exactly once")
+          html = html.replace("</body>", controls + chr(10) + "</body>", 1)
+          page.write_text(html, encoding="utf-8")
+          if "const GD_SERVER = [];" not in html or 'href="../../"' not in html:
+              raise SystemExit("Geode page post-processing validation failed")
+          print("Prepared separate Geode Webport entry page")
+          PY
       - name: Disable Jekyll processing
         run: touch .nojekyll
       - name: Upload site
