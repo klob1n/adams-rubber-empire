@@ -48,7 +48,11 @@ jobs:
               raise SystemExit("Could not find the expected render-resolution setting exactly once")
           html = html.replace(
               resolution_default,
-              resolution_default + "\nif (gdResParam === null) gdResParam = 'low';\nif (gdParams.get('autosave') === '1') gdParams.delete('noauto');\nelse gdParams.set('noauto', '');\nif (gdParams.toString() !== location.search.slice(1)) history.replaceState(history.state, '', location.pathname + (gdParams.toString() ? '?' + gdParams.toString() : '') + location.hash);
+              resolution_default
+              + chr(10) + "if (gdResParam === null) gdResParam = 'low';"
+              + chr(10) + "if (gdParams.get('autosave') === '1') gdParams.delete('noauto');"
+              + chr(10) + "else gdParams.set('noauto', '');"
+              + chr(10) + "if (gdParams.toString() !== location.search.slice(1)) history.replaceState(history.state, '', location.pathname + (gdParams.toString() ? '?' + gdParams.toString() : '') + location.hash);"
           )
 
           # Keep the loader's manifest lookup inside this game's local assets folder.
