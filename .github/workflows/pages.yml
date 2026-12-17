@@ -327,6 +327,7 @@ jobs:
               raise SystemExit("Geode page post-processing validation failed")
           print("Prepared separate Geode Webport entry page")
           PY
+      # Upload one fresh Pages artifact per deployment run.
       - name: Disable Jekyll processing
         run: touch .nojekyll
       - name: Upload site
