@@ -88,6 +88,114 @@ jobs:
               json.dumps(manifest, separators=(",", ":")),
               encoding="utf-8"
           )
+          # Unlock every icon in each supported icon category in each visitor's
+          # existing browser save. This changes only unlock flags, never stats,
+          # level percentages, coins, attempts, or completion records.
+          unlock_script = r"""
+          <script>
+          (function () {
+            'use strict';
+            window.gdApplyAllIconUnlocks = async function () {
+              var fs = window.Module && Module.FS;
+              var path = '/AppData/CCGameManager.dat';
+              if (!fs || !fs.analyzePath || !fs.analyzePath(path).exists) {
+                console.warn('[unlock] save file not present; leaving progress untouched');
+                return false;
+              }
+              if (typeof DecompressionStream !== 'function' ||
+                  typeof CompressionStream !== 'function') {
+                console.warn('[unlock] browser gzip streams unavailable; leaving save untouched');
+                return false;
+              }
+              try {
+                var encrypted = fs.readFile(path);
+                if (!encrypted || !encrypted.length) return false;
+                var encoded = new Uint8Array(encrypted.length);
+                for (var i = 0; i < encrypted.length; i++) encoded[i] = encrypted[i] ^ 11;
+                var b64 = new TextDecoder().decode(encoded).replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                var binary = atob(b64);
+                var compressed = new Uint8Array(binary.length);
+                for (var j = 0; j < binary.length; j++) compressed[j] = binary.charCodeAt(j);
+                var xmlBuffer = await new Response(
+                  new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
+                ).arrayBuffer();
+                var xml = new TextDecoder().decode(xmlBuffer);
+                var match = /(<k>unlockValueKeeper<\/k>\s*<d>)([\s\S]*?)(<\/d>)/.exec(xml);
+                if (!match) {
+                  console.warn('[unlock] unlockValueKeeper not found; save left untouched');
+                  return false;
+                }
+                var body = match[2];
+                var prefixes = [
+                  'i_', 'ship_', 'ball_', 'bird_', 'dart_', 'robot_', 'spider_',
+                  'swing_', 'jetpack_', 'special_', 'c0_', 'c1_', 'death_', 'shipstreak_'
+                ];
+                var added = 0;
+                for (var p = 0; p < prefixes.length; p++) {
+                  for (var id = 0; id <= 1000; id++) {
+                    var key = prefixes[p] + id;
+                    var escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\          # Add a touch-friendly fullscreen control and an emergency exit.');
+                    var entry = new RegExp('(<k>' + escaped + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
+                    if (entry.test(body)) {
+                      body = body.replace(entry, '$1<t />');
+                    } else if (!new RegExp('<k>' + escaped + '<\\/k>').test(body)) {
+                      body += '<k>' + key + '</k><t />';
+                      added++;
+                    }
+                  }
+                }
+                if (!added && body === match[2]) return true;
+                xml = xml.slice(0, match.index) + match[1] + body + match[3] +
+                      xml.slice(match.index + match[0].length);
+                var gzipped = await new Response(
+                  new Blob([new TextEncoder().encode(xml)]).stream().pipeThrough(new CompressionStream('gzip'))
+                ).arrayBuffer();
+                var bytes = new Uint8Array(gzipped);
+                var out = new Uint8Array(Math.ceil(bytes.length / 3) * 4);
+                var raw = '';
+                for (var k = 0; k < bytes.length; k += 0x8000) {
+                  raw += String.fromCharCode.apply(null, bytes.subarray(k, Math.min(k + 0x8000, bytes.length)));
+                }
+                var encodedOut = btoa(raw).replace(/\\+/g, '-').replace(/\\//g, '_');
+                var finalBytes = new Uint8Array(encodedOut.length);
+                for (var q = 0; q < encodedOut.length; q++) finalBytes[q] = encodedOut.charCodeAt(q) ^ 11;
+                fs.writeFile(path, finalBytes);
+                if (typeof window.saveAppData === 'function') await window.saveAppData();
+                else if (typeof window.scheduleSave === 'function') window.scheduleSave(true);
+                console.info('[unlock] icon unlock flags applied:', prefixes.length, 'categories; new entries:', added);
+                return true;
+              } catch (error) {
+                console.warn('[unlock] could not patch save; original progress retained:', error);
+                return false;
+              }
+            };
+          })();
+          </script>
+          """
+          if "</body>" not in html:
+              raise SystemExit("Could not find </body> for the icon unlock patch")
+          html = html.replace("</body>", unlock_script + chr(10) + "</body>", 1)
+
+          # Apply the unlock patch after restoring the visitor's existing save,
+          # and before the game reads its profile. Keep the boot sequence intact.
+          callback_start = "restoreSaves(function () {"
+          if html.count(callback_start) != 1:
+              raise SystemExit("Could not find the save-restore callback exactly once")
+          html = html.replace(
+              callback_start,
+              callback_start + chr(10) + "gdApplyAllIconUnlocks().then(function () {",
+              1
+          )
+          callback_end = "          window.gdLoadBootDone();\n          }\n          });\n          }, 100);"
+          if html.count(callback_end) != 1:
+              raise SystemExit("Could not find the end of the save-restore callback exactly once")
+          html = html.replace(
+              callback_end,
+              "          window.gdLoadBootDone();\n          }\n          });\n          }).catch(function (error) { console.warn('[unlock] startup patch failed:', error); });\n          }, 100);",
+              1
+          )
+
           # Add a touch-friendly fullscreen control and an emergency exit.
           controls = r"""
           <style>
