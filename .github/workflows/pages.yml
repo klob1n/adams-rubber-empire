@@ -194,12 +194,12 @@ jobs:
               callback_start + chr(10) + "gdApplyAllIconUnlocks().then(function () {",
               1
           )
-          callback_end = "          window.gdLoadBootDone();\n          }\n          });\n          }, 100);"
+          callback_end = "window.gdLoadBootDone();\n}\n});\n}, 100);"
           if html.count(callback_end) != 1:
               raise SystemExit("Could not find the end of the save-restore callback exactly once")
           html = html.replace(
               callback_end,
-              "          window.gdLoadBootDone();\n          }\n          });\n          });\n          }, 100);",
+              "window.gdLoadBootDone();\n}\n});\n});\n}, 100);",
               1
           )
 
