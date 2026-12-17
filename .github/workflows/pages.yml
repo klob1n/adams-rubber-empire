@@ -94,14 +94,14 @@ jobs:
           save_bridge = "function saveAppData() {\nreturn saveAppDataAsync();\n}"
           if html.count(save_bridge) != 1:
               raise SystemExit("Could not find saveAppData bridge point exactly once")
-          html = html.replace(save_bridge, save_bridge + "\nwindow.gdSaveAppData = saveAppData;", 1)
+          html = html.replace(save_bridge, save_bridge + "\nwindow.gdModule = Module;\nwindow.gdSaveAppData = saveAppData;", 1)
 
           unlock_script = r"""
           <script>
           (function () {
             'use strict';
             window.gdApplyAllIconUnlocks = async function () {
-              var fs = window.Module && Module.FS;
+              var fs = window.gdModule && window.gdModule.FS;
               var path = '/AppData/CCGameManager.dat';
               if (!fs || !fs.analyzePath || !fs.analyzePath(path).exists) {
                 console.warn('[unlock] save file not present; leaving progress untouched');
@@ -140,7 +140,7 @@ jobs:
                 for (var p = 0; p < prefixes.length; p++) {
                   for (var id = 0; id <= 1000; id++) {
                     var key = prefixes[p] + id;
-                    var entry = new RegExp('(<k>' + key + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
+                    var entry = new RegExp('(<k>' + key + '</k>\\s*)<(?:f|t)\\s*/>');
                     if (entry.test(body)) {
                       body = body.replace(entry, '$1<t />');
                       changed = true;
@@ -155,7 +155,7 @@ jobs:
                 var levelUnlocks = ['ugv_1', 'ugv_25', 'ugv_28', 'ugv_29'];
                 for (var u = 0; u < levelUnlocks.length; u++) {
                   var levelKey = levelUnlocks[u];
-                  var levelEntry = new RegExp('(<k>' + levelKey + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
+                  var levelEntry = new RegExp('(<k>' + levelKey + '</k>\\s*)<(?:f|t)\\s*/>');
                   if (levelEntry.test(body)) { body = body.replace(levelEntry, '$1<t />'); changed = true; }
                   else if (body.indexOf('<k>' + levelKey + '</k>') === -1) { body += '<k>' + levelKey + '</k><t />'; changed = true; }
                 }
