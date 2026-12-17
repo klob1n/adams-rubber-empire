@@ -144,6 +144,14 @@ jobs:
                     }
                   }
                 }
+                // Open the gated built-in level areas without marking them completed.
+                var levelUnlocks = ['ugv_1', 'ugv_25', 'ugv_28', 'ugv_29'];
+                for (var u = 0; u < levelUnlocks.length; u++) {
+                  var levelKey = levelUnlocks[u];
+                  var levelEntry = new RegExp('(<k>' + levelKey + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
+                  if (levelEntry.test(body)) body = body.replace(levelEntry, '$1<t />');
+                  else if (body.indexOf('<k>' + levelKey + '</k>') === -1) body += '<k>' + levelKey + '</k><t />';
+                }
                 if (!added && body === match[2]) return true;
                 xml = xml.slice(0, match.index) + match[1] + body + match[3] +
                       xml.slice(match.index + match[0].length);
@@ -156,7 +164,7 @@ jobs:
                 for (var k = 0; k < bytes.length; k += 0x8000) {
                   raw += String.fromCharCode.apply(null, bytes.subarray(k, Math.min(k + 0x8000, bytes.length)));
                 }
-                var encodedOut = btoa(raw).replace(/\\+/g, '-').replace(/\\//g, '_');
+                var encodedOut = btoa(raw).replace(/\+/g, '-').replace(/\//g, '_');
                 var finalBytes = new Uint8Array(encodedOut.length);
                 for (var q = 0; q < encodedOut.length; q++) finalBytes[q] = encodedOut.charCodeAt(q) ^ 11;
                 fs.writeFile(path, finalBytes);
