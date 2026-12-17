@@ -171,6 +171,35 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
 .portal-footer{margin-top:30px}.game-library-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:10px 0 20px}.game-library-head h1{font-size:clamp(30px,4vw,42px);margin:6px 0}.game-library-head p{font-size:13px;color:var(--muted);margin:0}.game-back{white-space:nowrap}.game-source-note{font-size:11px;color:#98a9c5;padding:11px 13px;background:#131f32;border:1px solid #2e405e;border-radius:11px;margin-bottom:15px}.game-source-note a{color:#f3c878}.pack-game-library{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.pack-game-card{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:15px;background:#152238;border:1px solid #304463;border-radius:15px}.pack-game-card-icon{font-size:25px;margin-bottom:3px}.pack-game-card strong{font-size:15px}.pack-game-card small{font-size:10px;color:#9eacc4}.pack-game-frame-wrap{background:#0b1220;border:1px solid #344763;border-radius:16px;overflow:hidden}.pack-game-frame-wrap.hidden{display:none}.pack-game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:#152238;border-bottom:1px solid #344763}.pack-game-toolbar span{font-size:10px;letter-spacing:.13em;color:#9fb1ce;font-weight:850}.pack-game-toolbar button{padding:8px 11px;font-size:11px}.pack-game-frame-wrap iframe{display:block;width:100%;height:min(76vh,760px);min-height:520px;border:0;background:#fff}.portal-feature{max-width:1220px;padding-top:24px}
 @media(max-width:900px){.hub-grid,.pack-game-library{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.portal-shell{padding:22px 14px}.portal-top{display:block}.portal-clock{text-align:left;margin-top:12px}.hub-grid,.pack-game-library{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-tile{min-height:154px;padding:12px}.hub-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-library-head{align-items:flex-start;flex-direction:column}.pack-game-frame-wrap iframe{height:70vh;min-height:420px}.pack-game-toolbar{flex-wrap:wrap}}
+
+/* REWE offers: readable product cards in a real grid, not a long single column */
+.rewe-top,.rewe-categories{margin:0 0 24px;padding:20px;background:linear-gradient(145deg,#17263b,#111c2e);border:1px solid #344763;border-radius:20px}
+.rewe-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 16px}
+.rewe-section-head h2{font-size:clamp(21px,3vw,27px);margin:5px 0}
+.rewe-section-head p{margin:0;color:#9eafca;font-size:13px}
+.rewe-count{flex:0 0 auto;padding:7px 10px;border:1px solid #465b7b;border-radius:10px;color:#c7d5eb;font-size:10px;font-weight:900;letter-spacing:.1em}
+.rewe-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.rewe-product{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:210px;padding:17px;border-radius:16px;background:linear-gradient(145deg,#202f47,#151f32);border:1px solid #354968;overflow:hidden}
+.rewe-product.featured{background:linear-gradient(145deg,#263a52,#18273b);border-color:#536b89}
+.rewe-product-icon{font-size:28px;width:48px;height:48px;display:grid;place-items:center;background:#ffffff0b;border-radius:13px;margin:0 0 2px}
+.rewe-category{font-size:10px;color:#9fb3d2;font-weight:800;letter-spacing:.045em}
+.rewe-product h3{font-size:16px;line-height:1.25;margin:1px 0 0}
+.rewe-product p{font-size:12px;line-height:1.5;color:#aab8d0;margin:0}
+.rewe-price{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:7px}
+.rewe-price strong{font-size:25px;line-height:1.1;color:#ffcf77}
+.rewe-price del{font-size:13px;color:#8998b0}
+.rewe-product>small{font-size:10px;color:#91a4c1}
+.deal-ribbon{position:absolute;right:12px;top:12px;padding:5px 7px;border-radius:7px;background:#d9a64d;color:#261a0b;font-size:8px;font-weight:950;letter-spacing:.09em}
+.rewe-category-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.rewe-category-tabs button{font-size:11px;padding:9px 12px;border-radius:10px}
+.rewe-category-tabs button.active{background:#526e9b;border-color:#a3b9dd}
+.rewe-results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}
+.rewe-results-head h3{font-size:17px;margin:0}
+.rewe-results-head span{font-size:11px;color:#9eafca}
+.pack-game-frame-wrap iframe{height:min(78vh,820px);min-height:560px;background:#0b1220}
+@media(max-width:850px){.rewe-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.rewe-top,.rewe-categories{padding:14px;border-radius:16px}.rewe-products{grid-template-columns:1fr}.rewe-product{min-height:185px}.rewe-section-head{align-items:flex-start}.rewe-category-tabs{gap:6px}.rewe-category-tabs button{font-size:10px;padding:8px 9px}.pack-game-frame-wrap iframe{height:72vh;min-height:440px}}
+
 </style></head>
 <body>
 
@@ -583,7 +612,7 @@ stack:{title:'Stack',file:'stack.html'}
 };
 let activePackGame='';
 window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+({'2048':'🔢',agar:'🟢',doodle:'🪂',flappy:'🐤',mines:'💣',wordle:'🔤',breakout:'🧱',stack:'🗼'}[id])+'</span><span class="portal-tag">'+({'2048':'PUZZLE',agar:'ARCADE',doodle:'GESCHICKLICHKEIT',flappy:'ARCADE',mines:'LOGIK',wordle:'WORTRÄTSEL',breakout:'IDLE',stack:'ARCADE'}[id])+'</span><strong>'+g.title+'</strong><small>Aus dem Offline HTML Games Pack</small><span class="hub-tile-action">Starten ↗</span></button>').join('');};
-window.openPackGame=id=>{const g=packGames[id];if(!g)return;if($('portalFeature').classList.contains('hidden'))portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.add('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');$('packGameFrame').src='https://cdn.jsdelivr.net/gh/CoolDude2349/Offline-HTML-Games-Pack@master/offline/'+g.file;};
+window.openPackGame=id=>{const g=packGames[id];if(!g)return;if($('portalFeature').classList.contains('hidden'))portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.add('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');$('packGameFrame').src='./games/'+g.file;};
 window.reloadPackGame=()=>{if(activePackGame)openPackGame(activePackGame)};
 const reweNames={all:'Alle Angebote',drinks:'Alkoholfreie Getränke',snacks:'Süßes & Salziges',fresh:'Obst & Gemüse',chilled:'Kühlung',frozen:'Tiefkühl',pantry:'Vorrat & Kochen',beer:'Bier & alkoholfrei',drugstore:'Drogerie',household:'Haushalt'};
 window.filterReweCategory=cat=>{const cards=[...document.querySelectorAll('#reweProductList .rewe-product')];let count=0;cards.forEach(card=>{const show=cat==='all'||(card.dataset.reweCats||'').split(' ').includes(cat);card.style.display=show?'':'none';if(show)count++});$('reweEmptyState').classList.toggle('hidden',count!==0);document.querySelectorAll('#reweCategoryTabs button').forEach(btn=>btn.classList.toggle('active',btn.dataset.reweCat===cat));$('reweResultTitle').textContent=reweNames[cat]||reweNames.all;$('reweResultCount').textContent=count+' Angebote';};
