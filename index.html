@@ -610,7 +610,7 @@ function renderShopping(){const items=JSON.parse(localStorage.getItem('hubShoppi
 window.removeShoppingItem=i=>{const a=JSON.parse(localStorage.getItem('hubShopping')||'[]');a.splice(i,1);localStorage.setItem('hubShopping',JSON.stringify(a));renderShopping()};
 function escapeHtml(v){return v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const packGames={
-geometry:{title:'Geometry Dash Webport',external:'https://ale7208.itch.io/geometry-dash-webport',icon:'🔷',tag:'RHYTHMUS · PLATTFORMER',description:'Geometry Dash 2.2091 · Tastatur & Touch · offizieller Webport'}
+geometry:{title:'Geometry Dash Webport',external:'https://gd-webport.pages.dev/',icon:'🔷',tag:'RHYTHMUS · PLATTFORMER',description:'Geometry Dash 2.2091 · Tastatur & Touch · offizieller Webport'}
 };
 let activePackGame='';
 window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+g.icon+'</span><span class="portal-tag">'+g.tag+'</span><strong>'+g.title+'</strong><small>'+g.description+'</small><span class="hub-tile-action">Spielen ↗</span></button>').join('');};
