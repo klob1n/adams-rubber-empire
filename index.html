@@ -212,6 +212,9 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
 @media(max-width:420px){.rewe-top .rewe-products{grid-template-columns:1fr}}
 
 
+/* Keep the Rubber Empire ticker out of the embedded Geometry Dash viewport. */
+body.gd-game-open>.ticker{display:none!important}
+
 /* Geometry Dash Webport embed */
 #packGameFrame{width:100%;height:min(78vh,900px);min-height:560px;background:#05070d;border:1px solid #354968;border-radius:14px}
 .pack-game-card{min-height:220px}
@@ -603,7 +606,7 @@ window.portalOpen=(name)=>{
  if(name==='notes'){ $('portalNotes').value=localStorage.getItem('hubNotes')||'';renderShopping()} if(name==='games')showGameLibrary();
  window.scrollTo({top:0,behavior:'smooth'});
 };
-window.portalHome=()=>{document.body.classList.remove('playing');document.querySelector('.hub-home').style.display='none';$('portalHome').classList.remove('hidden');$('portalFeature').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+window.portalHome=()=>{document.body.classList.remove('playing','gd-game-open');document.querySelector('.hub-home').style.display='none';$('portalHome').classList.remove('hidden');$('portalFeature').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
 window.portalCalc=()=>{const a=Number($('calcBase').value)||0,p=Number($('calcPercent').value)||0;$('calcResult').textContent=p+' % von '+a.toLocaleString('de-DE')+' = '+(a*p/100).toLocaleString('de-DE',{maximumFractionDigits:2})};
 window.addShoppingItem=()=>{const v=$('shoppingInput').value.trim();if(!v)return;const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');items.push(v);localStorage.setItem('hubShopping',JSON.stringify(items));$('shoppingInput').value='';renderShopping()};
 function renderShopping(){const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');$('shoppingItems').innerHTML=items.map((v,i)=>'<li>'+escapeHtml(v)+' <button onclick="removeShoppingItem('+i+')">Entfernen</button></li>').join('')||'<li>Noch nichts auf der Liste.</li>'}
@@ -615,7 +618,7 @@ geode:{title:'Geometry Dash Geode',external:'games/geode/index.html',icon:'🧩'
 };
 let activePackGame='';
 window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+g.icon+'</span><span class="portal-tag">'+g.tag+'</span><strong>'+g.title+'</strong><small>'+g.description+'</small><span class="hub-tile-action">Spielen ↗</span></button>').join('');};
-window.openPackGame=id=>{const g=packGames[id];if(!g)return;portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.remove('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');if($('packGameFrame').src!==g.external)$('packGameFrame').src=g.external;};
+window.openPackGame=id=>{const g=packGames[id];if(!g)return;portalOpen('games');document.body.classList.add('gd-game-open');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.remove('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');if($('packGameFrame').src!==g.external)$('packGameFrame').src=g.external;};
 window.reloadPackGame=()=>{if(activePackGame)openPackGame(activePackGame)};
 
 // Load the latest REWE Norf offer snapshot produced by the weekly GitHub Action.
