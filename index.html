@@ -163,23 +163,50 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
 @media(max-width:560px){.portal-shell,.portal-feature{padding:18px 14px}.portal-top{display:block;margin:20px 0 25px}.portal-clock{text-align:left;margin-top:14px}.portal-grid,.offer-grid{grid-template-columns:1fr 1fr;gap:9px}.portal-card{padding:15px;min-height:230px}.portal-card strong{font-size:16px}.portal-card small{font-size:11px}.portal-section-title h2{font-size:19px}.feature-heading{display:block}.store-open{display:inline-block;margin-top:15px}.offer-item{padding:13px;min-height:180px}.offer-item h3{font-size:14px}.offer-item p{font-size:11px}.offer-item strong{font-size:22px}.portal-footer{font-size:9px;gap:12px}.tool-fields{grid-template-columns:1fr}}
 
 .rewe-empty{padding:22px;border:1px dashed #51627e;border-radius:14px;color:#aab8d0;text-align:center;font-size:13px;margin:12px 0}.rewe-empty.hidden{display:none!important}
+
+/* Hub refresh: clear sections, calmer cards, consistent spacing */
+.portal-shell{max-width:1180px;padding:34px 26px 28px}.portal-top{align-items:flex-end;margin:18px 0 24px}.portal-top h1{font-size:clamp(30px,4vw,44px);margin:7px 0 8px}.portal-top p{font-size:14px}.portal-search{max-width:680px;margin:0 0 34px;padding:0 14px;border-radius:13px}.portal-search input{padding:13px 0;font-size:14px}
+.hub-group{margin:0 0 34px}.hub-group-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px}.hub-group-head h2{font-size:21px;margin:3px 0 0;letter-spacing:-.03em}.hub-group-note{font-size:10px;color:#8294b1;font-weight:800;letter-spacing:.13em}
+.hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.hub-tile{min-width:0;min-height:164px;padding:15px 16px;display:flex;align-items:flex-start;flex-direction:column;gap:6px;text-align:left;border-radius:15px;background:#141f32;border:1px solid #2d3e5b;box-shadow:none}.hub-tile:hover{transform:translateY(-2px);border-color:#7188ad;box-shadow:0 9px 22px #0003}.hub-tile-icon{font-size:23px;width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:#ffffff0b;margin-bottom:3px}.hub-tile-type{font-size:9px;color:#8fa5c9;font-weight:850;letter-spacing:.12em}.hub-tile strong{font-size:15px;line-height:1.2}.hub-tile small{font-size:11px;color:#9eacc4;line-height:1.35;font-weight:450}.hub-tile-action{margin-top:auto;padding-top:7px;color:#f3c878;font-size:11px;font-weight:850}.hub-featured{background:linear-gradient(145deg,#29344b,#1a2539);border-color:#465a7b}.hub-service{min-height:142px}.hub-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portal-footer{margin-top:30px}.game-library-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:10px 0 20px}.game-library-head h1{font-size:clamp(30px,4vw,42px);margin:6px 0}.game-library-head p{font-size:13px;color:var(--muted);margin:0}.game-back{white-space:nowrap}.game-source-note{font-size:11px;color:#98a9c5;padding:11px 13px;background:#131f32;border:1px solid #2e405e;border-radius:11px;margin-bottom:15px}.game-source-note a{color:#f3c878}.pack-game-library{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.pack-game-card{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:15px;background:#152238;border:1px solid #304463;border-radius:15px}.pack-game-card-icon{font-size:25px;margin-bottom:3px}.pack-game-card strong{font-size:15px}.pack-game-card small{font-size:10px;color:#9eacc4}.pack-game-frame-wrap{background:#0b1220;border:1px solid #344763;border-radius:16px;overflow:hidden}.pack-game-frame-wrap.hidden{display:none}.pack-game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:#152238;border-bottom:1px solid #344763}.pack-game-toolbar span{font-size:10px;letter-spacing:.13em;color:#9fb1ce;font-weight:850}.pack-game-toolbar button{padding:8px 11px;font-size:11px}.pack-game-frame-wrap iframe{display:block;width:100%;height:min(76vh,760px);min-height:520px;border:0;background:#fff}.portal-feature{max-width:1220px;padding-top:24px}
+@media(max-width:900px){.hub-grid,.pack-game-library{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.portal-shell{padding:22px 14px}.portal-top{display:block}.portal-clock{text-align:left;margin-top:12px}.hub-grid,.pack-game-library{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-tile{min-height:154px;padding:12px}.hub-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-library-head{align-items:flex-start;flex-direction:column}.pack-game-frame-wrap iframe{height:70vh;min-height:420px}.pack-game-toolbar{flex-wrap:wrap}}
 </style></head>
 <body>
 
 <div id="portalHome" class="portal-shell">
-  <div class="portal-top"><div><div class="portal-kicker">DEIN DIGITALER HUB</div><h1>Deine Welt. Ein Klick entfernt.</h1><p>Spiele, nützliche Tools und lokale Angebote an einem Ort.</p></div><div class="portal-clock" id="portalDate"></div></div>
-  <div class="portal-search"><span>⌕</span><input id="portalSearch" placeholder="Spiele und Features suchen …" autocomplete="off"></div>
-  <div class="portal-section-title"><div><span class="portal-kicker">ENTDECKEN</span><h2>Was möchtest du machen?</h2></div><span class="portal-count">DEIN HUB · 01</span></div>
-  <div class="portal-grid" id="portalGrid">
-    <button class="portal-card game-card" data-search="adam rubber empire spiel tycoon browsergame" onclick="portalOpen('game')"><span class="portal-icon">🏭</span><span class="portal-tag">BROWSERGAME</span><strong>Adam’s Rubber Empire</strong><small>Vom ersten Tischtennisbelag bis zur Weltherrschaft. Dein Spielstand bleibt erhalten.</small><span class="portal-launch">Spiel starten <b>↗</b></span></button>
-    <button class="portal-card deal-card" data-search="rewe angebote prospekt supermarkt norf lessingplatz einkaufen" onclick="portalOpen('offers')"><span class="portal-icon">🛒</span><span class="portal-tag">LOKALE ANGEBOTE</span><strong>REWE Norf</strong><small>Wochenangebote vom Markt am Lessingplatz 4, direkt auf einen Blick.</small><span class="portal-launch">Angebote ansehen <b>↗</b></span></button>
-    <button class="portal-card tool-card" data-search="tools werkzeuge taschenrechner rechner" onclick="portalOpen('tools')"><span class="portal-icon">🧰</span><span class="portal-tag">TOOLS</span><strong>Werkzeugkiste</strong><small>Kleine Helfer für den Alltag. Weitere Tools können hier dazukommen.</small><span class="portal-launch">Tools öffnen <b>↗</b></span></button>
-    <button class="portal-card notes-card" data-search="notizen merkzettel einkaufsliste" onclick="portalOpen('notes')"><span class="portal-icon">📝</span><span class="portal-tag">ORGANISATION</span><strong>Notizen & Einkaufsliste</strong><small>Notizen und Einkaufszettel direkt im Browser speichern.</small><span class="portal-launch">Öffnen <b>↗</b></span></button>
-  </div>
+  <div class="portal-top"><div><div class="portal-kicker">DEIN DIGITALER HUB</div><h1>Was machen wir heute?</h1><p>Deine Spiele, Angebote und Alltagshelfer an einem Ort.</p></div><div class="portal-clock" id="portalDate"></div></div>
+  <div class="portal-search"><span>⌕</span><input id="portalSearch" placeholder="Alles durchsuchen …" autocomplete="off"></div>
+  <section class="hub-group"><div class="hub-group-head"><div><span class="portal-kicker">SPIELEN</span><h2>Spiele</h2></div><span class="hub-group-note">8 SPIELE</span></div>
+    <div class="hub-grid" id="hubGameGrid">
+      <button class="hub-tile hub-featured" data-search="adam rubber empire tycoon browsergame" onclick="portalOpen('game')"><span class="hub-tile-icon">🏭</span><span class="hub-tile-type">DEIN ORIGINAL</span><strong>Adam’s Rubber Empire</strong><small>Dein eigenes Tycoon-Spiel</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="2048 zahlen puzzle logik" onclick="openPackGame('2048')"><span class="hub-tile-icon">🔢</span><span class="hub-tile-type">PUZZLE</span><strong>2048</strong><small>Zahlen kombinieren</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="agar io agar-io-lite arcade" onclick="openPackGame('agar')"><span class="hub-tile-icon">🟢</span><span class="hub-tile-type">ARCADE</span><strong>Agar.io Lite</strong><small>Wachsen und ausweichen</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="doodle jump geschicklichkeit springen" onclick="openPackGame('doodle')"><span class="hub-tile-icon">🪂</span><span class="hub-tile-type">GESCHICKLICHKEIT</span><strong>Doodle Jump</strong><small>Immer weiter nach oben</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="flappy bird arcade vogel" onclick="openPackGame('flappy')"><span class="hub-tile-icon">🐤</span><span class="hub-tile-type">ARCADE</span><strong>Flappy Bird</strong><small>Durch die Röhren fliegen</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="minesweeper logik" onclick="openPackGame('mines')"><span class="hub-tile-icon">💣</span><span class="hub-tile-type">LOGIK</span><strong>Minesweeper</strong><small>Felder sicher aufdecken</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="wordle wörter rätsel" onclick="openPackGame('wordle')"><span class="hub-tile-icon">🔤</span><span class="hub-tile-type">WORTRÄTSEL</span><strong>Wordle Unlimited</strong><small>Das geheime Wort finden</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="idle breakout" onclick="openPackGame('breakout')"><span class="hub-tile-icon">🧱</span><span class="hub-tile-type">IDLE</span><strong>Idle Breakout</strong><small>Blöcke automatisch knacken</small><span class="hub-tile-action">Spielen ↗</span></button>
+      <button class="hub-tile" data-search="stack stapeln arcade" onclick="openPackGame('stack')"><span class="hub-tile-icon">🗼</span><span class="hub-tile-type">ARCADE</span><strong>Stack</strong><small>So hoch wie möglich bauen</small><span class="hub-tile-action">Spielen ↗</span></button>
+    </div>
+  </section>
+  <section class="hub-group"><div class="hub-group-head"><div><span class="portal-kicker">ALLTAG</span><h2>Tools & Services</h2></div><span class="hub-group-note">3 BEREICHE</span></div>
+    <div class="hub-grid hub-tools-grid">
+      <button class="hub-tile hub-service deal-card" data-search="rewe angebote supermarkt norf lessingplatz einkaufen" onclick="portalOpen('offers')"><span class="hub-tile-icon">🛒</span><span class="hub-tile-type">LOKALE ANGEBOTE</span><strong>REWE Norf</strong><small>Wochenangebote nach Kategorien</small><span class="hub-tile-action">Ansehen ↗</span></button>
+      <button class="hub-tile hub-service tool-card" data-search="werkzeugkiste tools rechner prozent taschenrechner" onclick="portalOpen('tools')"><span class="hub-tile-icon">🧰</span><span class="hub-tile-type">TOOLS</span><strong>Werkzeugkiste</strong><small>Rechner und kleine Helfer</small><span class="hub-tile-action">Öffnen ↗</span></button>
+      <button class="hub-tile hub-service notes-card" data-search="notizen merkzettel einkaufsliste organisation" onclick="portalOpen('notes')"><span class="hub-tile-icon">📝</span><span class="hub-tile-type">ORGANISATION</span><strong>Notizen & Einkaufsliste</strong><small>Im Browser gespeicherte Listen</small><span class="hub-tile-action">Öffnen ↗</span></button>
+    </div>
+  </section>
   <div class="portal-footer"><span>PERSONAL HUB</span><span>Weitere Spiele und Features folgen.</span></div>
 </div>
 <div id="portalFeature" class="portal-feature hidden">
   <div class="feature-nav"><button onclick="portalHome()">← Zur Startseite</button><span id="featureCrumb">FEATURE</span></div>
+  <section id="featureGames" class="feature-content hidden">
+    <div class="game-library-head"><div><span class="portal-kicker">OFFLINE HTML GAMES PACK</span><h1 id="packGameTitle">Spielebibliothek</h1><p>Ausgewählte Einzeldatei-Spiele aus dem verlinkten Games-Pack. Die Spiele werden beim Start geladen.</p></div><button class="game-back" onclick="showGameLibrary()">← Alle Spiele</button></div>
+    <div id="gameLibraryNotice" class="game-source-note">Quelle: <a href="https://github.com/CoolDude2349/Offline-HTML-Games-Pack" target="_blank" rel="noopener">CoolDude2349 / Offline-HTML-Games-Pack</a>. Die Spiele laufen eingebettet über jsDelivr.</div>
+    <div id="packGameFrameWrap" class="pack-game-frame-wrap hidden"><div class="pack-game-toolbar"><button onclick="showGameLibrary()">← Spielebibliothek</button><span id="packGameNow">SPIEL</span><button onclick="reloadPackGame()">Neu laden ↻</button></div><iframe id="packGameFrame" title="Browsergame" loading="lazy" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; pointer-lock" referrerpolicy="no-referrer"></iframe></div>
+    <div id="packGameLibrary" class="pack-game-library"></div>
+  </section>
   <section id="featureOffers" class="feature-content hidden">
     <div class="feature-heading"><div><span class="portal-kicker">DEIN MARKT IN NORF</span><h1>REWE Angebote</h1><p>REWE Fazli Erdogan-Zurikyan oHG · Lessingplatz 4, 41469 Neuss-Norf</p></div><div class="store-open">Gültig 14.12. bis 20.12.2026</div></div>
     <div class="offer-meta"><span class="live-dot"></span><span>Marktangebote für REWE Norf · Angebotswoche 51</span><a href="https://www.rewe.de/angebote/neuss-norf/1469463/rewe-lessingplatz-4/" target="_blank" rel="noopener">Original bei REWE ↗</a></div>
@@ -530,12 +557,12 @@ const $=id=>document.getElementById(id);
 window.portalOpen=(name)=>{
  document.body.classList.remove('playing');document.querySelector('.hub-home').style.display='inline-block';
  $('portalHome').classList.add('hidden');$('portalFeature').classList.remove('hidden');
- ['featureOffers','featureTools','featureNotes'].forEach(id=>$(id).classList.add('hidden'));
+ ['featureGames','featureOffers','featureTools','featureNotes'].forEach(id=>$(id).classList.add('hidden'));
  if(name==='game'){document.body.classList.add('playing');$('portalHome').classList.add('hidden');$('portalFeature').classList.add('hidden');return}
- const map={offers:'featureOffers',tools:'featureTools',notes:'featureNotes'};
+ const map={games:'featureGames',offers:'featureOffers',tools:'featureTools',notes:'featureNotes'};
  $(map[name]).classList.remove('hidden');
- $('featureCrumb').textContent=({offers:'LOKALE ANGEBOTE',tools:'TOOLS',notes:'ORGANISATION'})[name]||'FEATURE';
- if(name==='notes'){ $('portalNotes').value=localStorage.getItem('hubNotes')||'';renderShopping()}
+ $('featureCrumb').textContent=({games:'SPIELEBIBLIOTHEK',offers:'LOKALE ANGEBOTE',tools:'TOOLS',notes:'ORGANISATION'})[name]||'FEATURE';
+ if(name==='notes'){ $('portalNotes').value=localStorage.getItem('hubNotes')||'';renderShopping()} if(name==='games')showGameLibrary();
  window.scrollTo({top:0,behavior:'smooth'});
 };
 window.portalHome=()=>{document.body.classList.remove('playing');document.querySelector('.hub-home').style.display='none';$('portalHome').classList.remove('hidden');$('portalFeature').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
@@ -544,10 +571,24 @@ window.addShoppingItem=()=>{const v=$('shoppingInput').value.trim();if(!v)return
 function renderShopping(){const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');$('shoppingItems').innerHTML=items.map((v,i)=>'<li>'+escapeHtml(v)+' <button onclick="removeShoppingItem('+i+')">Entfernen</button></li>').join('')||'<li>Noch nichts auf der Liste.</li>'}
 window.removeShoppingItem=i=>{const a=JSON.parse(localStorage.getItem('hubShopping')||'[]');a.splice(i,1);localStorage.setItem('hubShopping',JSON.stringify(a));renderShopping()};
 function escapeHtml(v){return v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const packGames={
+'2048':{title:'2048',file:'2048.html'},
+agar:{title:'Agar.io Lite',file:'agar-io-lite.html'},
+doodle:{title:'Doodle Jump',file:'doodle-jump.html'},
+flappy:{title:'Flappy Bird',file:'flappy-bird.html'},
+mines:{title:'Minesweeper',file:'minesweeper.html'},
+wordle:{title:'Wordle Unlimited',file:'wordle-unlimited.html'},
+breakout:{title:'Idle Breakout',file:'idle-breakout.html'},
+stack:{title:'Stack',file:'stack.html'}
+};
+let activePackGame='';
+window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+({'2048':'🔢',agar:'🟢',doodle:'🪂',flappy:'🐤',mines:'💣',wordle:'🔤',breakout:'🧱',stack:'🗼'}[id])+'</span><span class="portal-tag">'+({'2048':'PUZZLE',agar:'ARCADE',doodle:'GESCHICKLICHKEIT',flappy:'ARCADE',mines:'LOGIK',wordle:'WORTRÄTSEL',breakout:'IDLE',stack:'ARCADE'}[id])+'</span><strong>'+g.title+'</strong><small>Aus dem Offline HTML Games Pack</small><span class="hub-tile-action">Starten ↗</span></button>').join('');};
+window.openPackGame=id=>{const g=packGames[id];if(!g)return;activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.add('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');$('packGameFrame').src='https://cdn.jsdelivr.net/gh/CoolDude2349/Offline-HTML-Games-Pack@master/offline/'+g.file;};
+window.reloadPackGame=()=>{if(activePackGame)openPackGame(activePackGame)};
 const reweNames={all:'Alle Angebote',drinks:'Alkoholfreie Getränke',snacks:'Süßes & Salziges',fresh:'Obst & Gemüse',chilled:'Kühlung',frozen:'Tiefkühl',pantry:'Vorrat & Kochen',beer:'Bier & alkoholfrei',drugstore:'Drogerie',household:'Haushalt'};
 window.filterReweCategory=cat=>{const cards=[...document.querySelectorAll('#reweProductList .rewe-product')];let count=0;cards.forEach(card=>{const show=cat==='all'||(card.dataset.reweCats||'').split(' ').includes(cat);card.style.display=show?'':'none';if(show)count++});$('reweEmptyState').classList.toggle('hidden',count!==0);document.querySelectorAll('#reweCategoryTabs button').forEach(btn=>btn.classList.toggle('active',btn.dataset.reweCat===cat));$('reweResultTitle').textContent=reweNames[cat]||reweNames.all;$('reweResultCount').textContent=count+' Angebote';};
 $('reweCategoryTabs').addEventListener('click',e=>{const btn=e.target.closest('button[data-rewe-cat]');if(btn)filterReweCategory(btn.dataset.reweCat)}); 
-$('portalSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.portal-card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'flex':'none')});
+$('portalSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.hub-tile').forEach(c=>c.style.display=(c.dataset.search||'').includes(q)?'flex':'none')});
 $('portalNotes').addEventListener('input',()=>{localStorage.setItem('hubNotes',$('portalNotes').value);$('notesStatus').textContent='Gespeichert · '+new Date().toLocaleTimeString('de-DE')});
 $('portalDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 $('calcBase').addEventListener('input',portalCalc);$('calcPercent').addEventListener('input',portalCalc);
