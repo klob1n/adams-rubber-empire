@@ -133,9 +133,78 @@ body.cotton-era #cotton .rubber{background:radial-gradient(circle at 35% 30%,#d9
 body.cotton-era #cotton .item{border-color:#a6d3a01f}
 body.cotton-era #cotton .progress div{background:linear-gradient(90deg,#9bd477,#e2cf78)}
 body.cotton-era #cotton .bigbutton{margin:18px 0}
+
+/* Personal hub */
+body:not(.playing) {min-height:100vh}
+body:not(.playing)>header,body:not(.playing)>.ticker,body:not(.playing)>main,body:not(.playing)>footer{display:none!important}
+.portal-shell,.portal-feature{max-width:1160px;margin:0 auto;padding:34px 22px 24px}
+.portal-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:30px 0 34px}
+.portal-top h1,.feature-heading h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin:8px 0 12px}
+.portal-top p,.feature-heading p{color:var(--muted);margin:0;font-size:16px}
+.portal-kicker{color:#8ea8d5;font-size:11px;font-weight:850;letter-spacing:.17em}
+.portal-clock{color:#c3cee2;text-align:right;font-size:13px;white-space:nowrap}
+.portal-search{display:flex;align-items:center;gap:12px;background:#151e30;border:1px solid #34435f;border-radius:16px;padding:0 17px;margin-bottom:42px;box-shadow:0 14px 35px #0002}
+.portal-search span{font-size:27px;color:#91a7ca}.portal-search input{background:none;border:0;outline:0;color:white;width:100%;padding:17px 0;font:inherit}
+.portal-section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}.portal-section-title h2{margin:5px 0 0;font-size:23px}.portal-count{color:#7385a5;font-size:10px;letter-spacing:.15em;font-weight:800}
+.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.portal-card{position:relative;text-align:left;min-height:255px;padding:22px;border-radius:20px;background:linear-gradient(145deg,#202d46,#151e30);border:1px solid #34445f;display:flex;flex-direction:column;align-items:flex-start;gap:11px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.portal-card:hover{transform:translateY(-5px);border-color:#7994c4;box-shadow:0 18px 40px #0004}
+.portal-icon{font-size:34px;width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:#ffffff0b}
+.portal-tag{font-size:9px;font-weight:900;letter-spacing:.14em;color:#93a9cf}.portal-card strong{font-size:19px;line-height:1.15}.portal-card small{font-size:12px;line-height:1.55;color:#aab8d0;font-weight:450}.portal-launch{margin-top:auto;padding-top:8px;color:#f5c879;font-size:12px;font-weight:800}.portal-launch b{padding-left:5px}
+.game-card{background:linear-gradient(145deg,#302c4b,#191e32)}.deal-card{background:linear-gradient(145deg,#24463e,#172a2c)}.tool-card{background:linear-gradient(145deg,#293e58,#172438)}.notes-card{background:linear-gradient(145deg,#49384a,#261f34)}
+.portal-footer{display:flex;justify-content:space-between;border-top:1px solid #34435f;margin-top:55px;padding:18px 2px;color:#7586a4;font-size:10px;letter-spacing:.12em}
+.feature-nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34435f;padding-bottom:16px;margin-bottom:34px}.feature-nav button{background:#1b263b}.feature-nav span{font-size:10px;color:#8296b8;letter-spacing:.15em;font-weight:800}
+.feature-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.store-open{color:#a7e6c1;border:1px solid #386b54;background:#19372d;padding:10px 14px;border-radius:12px;font-size:12px;white-space:nowrap}
+.offer-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#162338;border:1px solid #354763;padding:13px 15px;border-radius:12px;margin-bottom:18px;font-size:12px;color:#c3cee2}.offer-meta a{margin-left:auto;color:#f4c778;text-decoration:none;font-weight:800}.live-dot{width:8px;height:8px;border-radius:50%;background:#71e6a3;box-shadow:0 0 12px #71e6a3}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.offer-item{background:linear-gradient(145deg,#1d2b41,#151e30);border:1px solid #34435f;border-radius:16px;padding:17px;min-height:190px;position:relative}.offer-emoji{font-size:30px;margin-bottom:10px}.offer-label{position:absolute;right:13px;top:15px;color:#9bdab3;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}.offer-item h3{font-size:16px;margin:3px 0 6px}.offer-item p{font-size:12px;color:#aab8d0;margin:0 0 12px}.offer-item strong{font-size:25px;color:#ffd166}.offer-note{font-size:11px;color:#8495b1;line-height:1.6;margin:18px 2px}
+.tool-panel{background:#172237;border:1px solid #354763;border-radius:18px;padding:22px;margin-bottom:16px;max-width:760px}.tool-panel h2{margin:0 0 8px}.tool-panel p{color:#aab8d0;font-size:13px}.tool-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tool-fields label{font-size:12px;color:#aab8d0}.tool-fields input,.add-item-row input,.tool-panel textarea{display:block;width:100%;margin-top:7px;background:#0d1626;border:1px solid #3c4d6b;border-radius:10px;color:white;padding:12px;font:inherit}.calc-result{margin:18px 0;color:#ffcf77;font-weight:850;font-size:20px}.tool-panel textarea{min-height:170px;resize:vertical}.notes-status{color:#8fa4c5;font-size:11px;margin-top:9px}.add-item-row{display:flex;gap:8px}.add-item-row input{margin:0}.shopping-items{padding-left:20px;color:#d9e3f3}.shopping-items li{padding:7px 0}.shopping-items button{margin-left:10px;padding:4px 8px;font-size:10px}
+body.playing .portal-shell,body.playing .portal-feature{display:none!important}body.playing>header .hub-home{display:inline-block}
+@media(max-width:850px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.portal-shell,.portal-feature{padding:18px 14px}.portal-top{display:block;margin:20px 0 25px}.portal-clock{text-align:left;margin-top:14px}.portal-grid,.offer-grid{grid-template-columns:1fr 1fr;gap:9px}.portal-card{padding:15px;min-height:230px}.portal-card strong{font-size:16px}.portal-card small{font-size:11px}.portal-section-title h2{font-size:19px}.feature-heading{display:block}.store-open{display:inline-block;margin-top:15px}.offer-item{padding:13px;min-height:180px}.offer-item h3{font-size:14px}.offer-item p{font-size:11px}.offer-item strong{font-size:22px}.portal-footer{font-size:9px;gap:12px}.tool-fields{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div><h1>Adam's Rubber Empire <span class="heroBadge">ULTIMATE EDITION</span></h1><small id="subtitle">Vom ersten Belag zur Weltherrschaft und darüber hinaus</small></div><button id="saveBtn">💾 Speichern</button></header><div class="ticker"><span>LIVE AUS DEM ADAM-KONZERN · Spin Pro erobert die Hallen · Hoang fordert mehr Maschinen · Yasmin plant die Expansion · Elias tüftelt an neuen Technologien · Radia übernimmt die Logistik · DIE GESCHICHTE IST NOCH LANGE NICHT VORBEI</span></div>
+
+<div id="portalHome" class="portal-shell">
+  <div class="portal-top"><div><div class="portal-kicker">DEIN DIGITALER HUB</div><h1>Deine Welt. Ein Klick entfernt.</h1><p>Spiele, nützliche Tools und lokale Angebote an einem Ort.</p></div><div class="portal-clock" id="portalDate"></div></div>
+  <div class="portal-search"><span>⌕</span><input id="portalSearch" placeholder="Spiele und Features suchen …" autocomplete="off"></div>
+  <div class="portal-section-title"><div><span class="portal-kicker">ENTDECKEN</span><h2>Was möchtest du machen?</h2></div><span class="portal-count">DEIN HUB · 01</span></div>
+  <div class="portal-grid" id="portalGrid">
+    <button class="portal-card game-card" data-search="adam rubber empire spiel tycoon browsergame" onclick="portalOpen('game')"><span class="portal-icon">🏭</span><span class="portal-tag">BROWSERGAME</span><strong>Adam’s Rubber Empire</strong><small>Vom ersten Tischtennisbelag bis zur Weltherrschaft. Dein Spielstand bleibt erhalten.</small><span class="portal-launch">Spiel starten <b>↗</b></span></button>
+    <button class="portal-card deal-card" data-search="rewe angebote prospekt supermarkt norf lessingplatz einkaufen" onclick="portalOpen('offers')"><span class="portal-icon">🛒</span><span class="portal-tag">LOKALE ANGEBOTE</span><strong>REWE Norf</strong><small>Wochenangebote vom Markt am Lessingplatz 4, direkt auf einen Blick.</small><span class="portal-launch">Angebote ansehen <b>↗</b></span></button>
+    <button class="portal-card tool-card" data-search="tools werkzeuge taschenrechner rechner" onclick="portalOpen('tools')"><span class="portal-icon">🧰</span><span class="portal-tag">TOOLS</span><strong>Werkzeugkiste</strong><small>Kleine Helfer für den Alltag. Weitere Tools können hier dazukommen.</small><span class="portal-launch">Tools öffnen <b>↗</b></span></button>
+    <button class="portal-card notes-card" data-search="notizen merkzettel einkaufsliste" onclick="portalOpen('notes')"><span class="portal-icon">📝</span><span class="portal-tag">ORGANISATION</span><strong>Notizen & Einkaufsliste</strong><small>Notizen und Einkaufszettel direkt im Browser speichern.</small><span class="portal-launch">Öffnen <b>↗</b></span></button>
+  </div>
+  <div class="portal-footer"><span>PERSONAL HUB</span><span>Weitere Spiele und Features folgen.</span></div>
+</div>
+<div id="portalFeature" class="portal-feature hidden">
+  <div class="feature-nav"><button onclick="portalHome()">← Zur Startseite</button><span id="featureCrumb">FEATURE</span></div>
+  <section id="featureOffers" class="feature-content hidden">
+    <div class="feature-heading"><div><span class="portal-kicker">DEIN MARKT IN NORF</span><h1>REWE Angebote</h1><p>REWE Fazli Erdogan-Zurikyan oHG · Lessingplatz 4, 41469 Neuss-Norf</p></div><div class="store-open">Mo–Sa · 07:00–21:30</div></div>
+    <div class="offer-meta"><span class="live-dot"></span><span>Angebote dieser Woche · 14.12. bis 20.12.2026</span><a href="https://www.rewe.de/angebote/neuss-norf/1469463/rewe-lessingplatz-4/" target="_blank" rel="noopener">Alle Angebote bei REWE ↗</a></div>
+    <div class="offer-grid">
+      <article class="offer-item"><div class="offer-emoji">🥤</div><span class="offer-label">Top-Angebot</span><h3>Red Bull Energy Drink</h3><p>0,25-l-Dose, zzgl. 0,25 € Pfand</p><strong>0,85 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🍫</div><span class="offer-label">Angebot</span><h3>Kinder Riegel</h3><p>10 × 21-g-Packung</p><strong>1,99 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🥔</div><span class="offer-label">Knaller</span><h3>Funny-frisch Chipsfrisch</h3><p>Ungarisch, 150-g-Beutel</p><strong>0,89 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🥫</div><span class="offer-label">Angebot</span><h3>Erasco Eintopf</h3><p>Verschiedene Sorten, 800-g-Dose</p><strong>1,69 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🍅</div><span class="offer-label">Angebot</span><h3>Barilla Pesto Rosso</h3><p>200-g-Glas</p><strong>1,59 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🍺</div><span class="offer-label">Angebot</span><h3>Krombacher Pils oder alkoholfrei</h3><p>20 × 0,5-l-Kasten, zzgl. 3,10 € Pfand</p><strong>9,99 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🥪</div><span class="offer-label">Aktion</span><h3>Herta Finesse Aufschnitt</h3><p>Verschiedene Sorten, 100-g-Packung</p><strong>1,39 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🍫</div><span class="offer-label">Angebot</span><h3>Ritter Sport</h3><p>Verschiedene Sorten, 100-g-Tafel</p><strong>0,99 €</strong></article>
+      <article class="offer-item"><div class="offer-emoji">🍫</div><span class="offer-label">Aktion</span><h3>Milka Schokolade</h3><p>250-g-Tafel</p><strong>2,59 €</strong></article>
+    </div>
+    <div class="offer-note">Die Preise stammen aus dem offiziellen REWE-Angebotsbereich für diesen Markt. Angebote und Verfügbarkeit können sich ändern. Vor dem Einkauf über den offiziellen Markt-Link prüfen.</div>
+  </section>
+  <section id="featureTools" class="feature-content hidden">
+    <div class="feature-heading"><div><span class="portal-kicker">KLEINE HELFER</span><h1>Werkzeugkiste</h1><p>Praktische Tools, ohne die Seite verlassen zu müssen.</p></div></div>
+    <div class="tool-panel"><h2>🧮 Prozentrechner</h2><p>Berechne Rabatte, Preisänderungen oder Prozentanteile.</p><div class="tool-fields"><label>Ausgangswert<input id="calcBase" type="number" value="100"></label><label>Prozent (%)<input id="calcPercent" type="number" value="20"></label></div><div class="calc-result" id="calcResult">20 % von 100 = 20</div><button onclick="portalCalc()">Berechnen</button></div>
+  </section>
+  <section id="featureNotes" class="feature-content hidden">
+    <div class="feature-heading"><div><span class="portal-kicker">DEIN SPEICHER</span><h1>Notizen & Einkaufsliste</h1><p>Wird lokal in diesem Browser gespeichert.</p></div></div>
+    <div class="tool-panel"><h2>📝 Deine Notizen</h2><textarea id="portalNotes" placeholder="Gedanken, Ideen, Dinge die du nicht vergessen willst …"></textarea><div class="notes-status" id="notesStatus">Automatisches Speichern aktiv</div></div>
+    <div class="tool-panel"><h2>🛒 Einkaufsliste</h2><div class="add-item-row"><input id="shoppingInput" placeholder="Produkt hinzufügen …"><button onclick="addShoppingItem()">Hinzufügen</button></div><ul id="shoppingItems" class="shopping-items"></ul></div>
+  </section>
+</div>
+<header><button class="hub-home" onclick="portalHome()" style="display:none">⌂ Hub</button><div><h1>Adam's Rubber Empire <span class="heroBadge">ULTIMATE EDITION</span></h1><small id="subtitle">Vom ersten Belag zur Weltherrschaft und darüber hinaus</small></div><button id="saveBtn">💾 Speichern</button></header><div class="ticker"><span>LIVE AUS DEM ADAM-KONZERN · Spin Pro erobert die Hallen · Hoang fordert mehr Maschinen · Yasmin plant die Expansion · Elias tüftelt an neuen Technologien · Radia übernimmt die Logistik · DIE GESCHICHTE IST NOCH LANGE NICHT VORBEI</span></div>
 <main>
 <div id="cottonHud" class="cotton-hud">
  <section class="panel cotton-main">
@@ -431,5 +500,31 @@ $('makeBtn').addEventListener('click',make);$('sellBtn').addEventListener('click
 load();render();
 let last=Date.now();setInterval(()=>{let now=Date.now(),dt=Math.min(5,(now-last)/1000);last=now;let amount=production()*dt;if(amount>0){g.stock+=amount;g.made+=amount}let soldNow=Math.min(g.stock,autoSellRate()*dt);if(soldNow>0){g.stock-=soldNow;g.sold+=soldNow;let income=soldNow*saleValue();g.money+=income;g.totalEarned+=income}maybeEvent(now);if(g.sold>=1000000&&!g.assassination){g.assassination=1;log('WARNUNG: Unbekannte Attentäter wurden auf Adam angesetzt. Die Familie plant einen Rückzug.');}if(g.timeTravel){let made=g.cottonRate*dt;g.cottonStock+=made;g.cottonMade+=made;let sold=Math.min(g.cottonStock,g.cottonRate*(g.cottonResearch.logistics?.85:.7)*dt);g.cottonStock-=sold;g.cottonSold+=sold;g.cottonCash+=sold*g.cottonPrice;if(g.cottonSold>=1000000000&&!g.worldControl){g.worldControl=1;log('Großvaters Baumwollbetrieb beherrscht nun den Welthandel. Adam hat die Weltherrschaft erneut errungen!');toast('ZWEITE WELTHERRSCHAFT ERREICHT!');}}progress();render();if(Math.random()<.03){localStorage.setItem(SAVE_KEY,JSON.stringify({...g,last:Date.now()}))}},1000);
 window.addEventListener('beforeunload',()=>localStorage.setItem(SAVE_KEY,JSON.stringify({...g,last:Date.now()})));
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+window.portalOpen=(name)=>{
+ document.body.classList.remove('playing');
+ $('portalHome').classList.add('hidden');$('portalFeature').classList.remove('hidden');
+ ['featureOffers','featureTools','featureNotes'].forEach(id=>$(id).classList.add('hidden'));
+ if(name==='game'){document.body.classList.add('playing');$('portalHome').classList.add('hidden');$('portalFeature').classList.add('hidden');return}
+ const map={offers:'featureOffers',tools:'featureTools',notes:'featureNotes'};
+ $(map[name]).classList.remove('hidden');
+ $('featureCrumb').textContent=({offers:'LOKALE ANGEBOTE',tools:'TOOLS',notes:'ORGANISATION'})[name]||'FEATURE';
+ if(name==='notes'){ $('portalNotes').value=localStorage.getItem('hubNotes')||'';renderShopping()}
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+window.portalHome=()=>{document.body.classList.remove('playing');$('portalHome').classList.remove('hidden');$('portalFeature').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+window.portalCalc=()=>{const a=Number($('calcBase').value)||0,p=Number($('calcPercent').value)||0;$('calcResult').textContent=p+' % von '+a.toLocaleString('de-DE')+' = '+(a*p/100).toLocaleString('de-DE',{maximumFractionDigits:2})};
+window.addShoppingItem=()=>{const v=$('shoppingInput').value.trim();if(!v)return;const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');items.push(v);localStorage.setItem('hubShopping',JSON.stringify(items));$('shoppingInput').value='';renderShopping()};
+function renderShopping(){const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');$('shoppingItems').innerHTML=items.map((v,i)=>'<li>'+escapeHtml(v)+' <button onclick="removeShoppingItem('+i+')">Entfernen</button></li>').join('')||'<li>Noch nichts auf der Liste.</li>'}
+window.removeShoppingItem=i=>{const a=JSON.parse(localStorage.getItem('hubShopping')||'[]');a.splice(i,1);localStorage.setItem('hubShopping',JSON.stringify(a));renderShopping()};
+function escapeHtml(v){return v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('portalSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.portal-card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'flex':'none')});
+$('portalNotes').addEventListener('input',()=>{localStorage.setItem('hubNotes',$('portalNotes').value);$('notesStatus').textContent='Gespeichert · '+new Date().toLocaleTimeString('de-DE')});
+$('portalDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+$('calcBase').addEventListener('input',portalCalc);$('calcPercent').addEventListener('input',portalCalc);
 })();
 </script></body></html>
