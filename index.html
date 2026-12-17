@@ -506,7 +506,7 @@ window.addEventListener('beforeunload',()=>localStorage.setItem(SAVE_KEY,JSON.st
 (()=>{
 const $=id=>document.getElementById(id);
 window.portalOpen=(name)=>{
- document.body.classList.remove('playing');$('saveBtn').style.display='none';document.querySelector('.hub-home').style.display='inline-block';
+ document.body.classList.remove('playing');document.querySelector('.hub-home').style.display='inline-block';
  $('portalHome').classList.add('hidden');$('portalFeature').classList.remove('hidden');
  ['featureOffers','featureTools','featureNotes'].forEach(id=>$(id).classList.add('hidden'));
  if(name==='game'){document.body.classList.add('playing');$('portalHome').classList.add('hidden');$('portalFeature').classList.add('hidden');return}
@@ -516,7 +516,7 @@ window.portalOpen=(name)=>{
  if(name==='notes'){ $('portalNotes').value=localStorage.getItem('hubNotes')||'';renderShopping()}
  window.scrollTo({top:0,behavior:'smooth'});
 };
-window.portalHome=()=>{document.body.classList.remove('playing');document.querySelector('.hub-home').style.display='none';$('saveBtn').style.display='inline-block';$('portalHome').classList.remove('hidden');$('portalFeature').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+window.portalHome=()=>{document.body.classList.remove('playing');document.querySelector('.hub-home').style.display='none';$('portalHome').classList.remove('hidden');$('portalFeature').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};
 window.portalCalc=()=>{const a=Number($('calcBase').value)||0,p=Number($('calcPercent').value)||0;$('calcResult').textContent=p+' % von '+a.toLocaleString('de-DE')+' = '+(a*p/100).toLocaleString('de-DE',{maximumFractionDigits:2})};
 window.addShoppingItem=()=>{const v=$('shoppingInput').value.trim();if(!v)return;const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');items.push(v);localStorage.setItem('hubShopping',JSON.stringify(items));$('shoppingInput').value='';renderShopping()};
 function renderShopping(){const items=JSON.parse(localStorage.getItem('hubShopping')||'[]');$('shoppingItems').innerHTML=items.map((v,i)=>'<li>'+escapeHtml(v)+' <button onclick="removeShoppingItem('+i+')">Entfernen</button></li>').join('')||'<li>Noch nichts auf der Liste.</li>'}
