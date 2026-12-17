@@ -44,6 +44,10 @@ jobs:
           }
           for old, new in replacements.items():
               html = html.replace(old, new)
+          # Keep the document base at its own directory. Asset URLs already
+          # point to ./assets/, so using ./assets/ as the base would duplicate
+          # the directory and request assets/assets/payload/... (404).
+          html = html.replace('<base href="./assets/">', '<base href="./">')
           page.write_text(html, encoding="utf-8")
           PY
       - name: Upload site
