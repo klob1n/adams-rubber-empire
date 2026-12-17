@@ -199,7 +199,7 @@ jobs:
               raise SystemExit("Could not find the end of the save-restore callback exactly once")
           html = html.replace(
               callback_end,
-              "          window.gdLoadBootDone();\n          }\n          });\n          }).catch(function (error) { console.warn('[unlock] startup patch failed:', error); });\n          }, 100);",
+              "          window.gdLoadBootDone();\n          }\n          });\n          });\n          }, 100);",
               1
           )
 
