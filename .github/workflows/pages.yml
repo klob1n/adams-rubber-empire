@@ -48,7 +48,7 @@ jobs:
               raise SystemExit("Could not find the expected render-resolution setting exactly once")
           html = html.replace(
               resolution_default,
-              resolution_default + "\\nif (gdResParam === null) gdResParam = 'med';"
+              resolution_default + "\nif (gdResParam === null) gdResParam = 'med';"
           )
 
           # Keep the loader's manifest lookup inside this game's local assets folder.
