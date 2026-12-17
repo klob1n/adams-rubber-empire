@@ -91,6 +91,11 @@ jobs:
           # Unlock every icon in each supported icon category in each visitor's
           # existing browser save. This changes only unlock flags, never stats,
           # level percentages, coins, attempts, or completion records.
+          save_bridge = "function saveAppData() {\nreturn saveAppDataAsync();\n}"
+          if html.count(save_bridge) != 1:
+              raise SystemExit("Could not find saveAppData bridge point exactly once")
+          html = html.replace(save_bridge, save_bridge + "\nwindow.gdSaveAppData = saveAppData;", 1)
+
           unlock_script = r"""
           <script>
           (function () {
@@ -170,8 +175,8 @@ jobs:
                 var finalBytes = new Uint8Array(encodedOut.length);
                 for (var q = 0; q < encodedOut.length; q++) finalBytes[q] = encodedOut.charCodeAt(q) ^ 11;
                 fs.writeFile(path, finalBytes);
-                if (typeof window.saveAppData === 'function') await window.saveAppData();
-                else if (typeof window.scheduleSave === 'function') window.scheduleSave(true);
+                if (typeof window.gdSaveAppData === 'function') await window.gdSaveAppData();
+                else throw new Error('Geometry Dash save bridge is unavailable');
                 console.info('[unlock] icon unlock flags applied:', prefixes.length, 'categories; new entries:', added);
                 return true;
               } catch (error) {
@@ -188,6 +193,15 @@ jobs:
 
           # Apply the unlock patch after restoring the visitor's existing save,
           # and before the game reads its profile. Keep the boot sequence intact.
+          sync_boot = "say('gd_boot returned (sync)');"
+          if html.count(sync_boot) != 1:
+              raise SystemExit("Could not find synchronous Geometry Dash boot completion exactly once")
+          html = html.replace(
+              sync_boot,
+              sync_boot + "\ngdApplyAllIconUnlocks().then(function (changed) { if (changed) location.reload(); });",
+              1
+          )
+
           callback_start = "restoreSaves(function () {"
           # New visitors may not have a save file until the first boot.
           # Retry once the game has created its default save, then reload only
