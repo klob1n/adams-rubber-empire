@@ -211,6 +211,11 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
 @media(max-width:650px){.rewe-top .rewe-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.rewe-top .rewe-products{grid-template-columns:1fr}}
 
+
+/* Geometry Dash Webport embed */
+#packGameFrame{width:100%;height:min(78vh,900px);min-height:560px;background:#05070d;border:1px solid #354968;border-radius:14px}
+.pack-game-card{min-height:220px}
+@media(max-width:650px){#packGameFrame{height:72vh;min-height:480px}}
 </style></head>
 <body>
 
@@ -241,14 +246,14 @@ body.playing .portal-shell,body.playing .portal-feature{display:none!important}b
 <div id="portalFeature" class="portal-feature hidden">
   <div class="feature-nav"><button onclick="portalHome()">← Zur Startseite</button><span id="featureCrumb">FEATURE</span></div>
   <section id="featureGames" class="feature-content hidden">
-    <div class="game-library-head"><div><span class="portal-kicker">OFFLINE HTML GAMES PACK</span><h1 id="packGameTitle">Spielebibliothek</h1><p>Ausgewählte Einzeldatei-Spiele aus dem verlinkten Games-Pack. Die Spiele werden beim Start geladen.</p></div><button class="game-back" onclick="showGameLibrary()">← Alle Spiele</button></div>
-    <div id="gameLibraryNotice" class="game-source-note">Quelle: <a href="https://github.com/CoolDude2349/Offline-HTML-Games-Pack" target="_blank" rel="noopener">CoolDude2349 / Offline-HTML-Games-Pack</a>. Die ausgewählten Spiele liegen direkt in diesem Projekt und werden lokal von GitHub Pages geladen.</div>
+    <div class="game-library-head"><div><span class="portal-kicker">GEOMETRY DASH WEBPORT</span><h1 id="packGameTitle">Spielebibliothek</h1><p>Ein vollwertiger Geometry-Dash-Webport direkt im Hub. Für weitere Spiele kommen nur Titel zurück, die tatsächlich funktionieren.</p></div><button class="game-back" onclick="showGameLibrary()">← Alle Spiele</button></div>
+    <div id="gameLibraryNotice" class="game-source-note">Quelle: <a href="https://github.com/Ale7208/Geometry-Dash-Webport" target="_blank" rel="noopener">Ale7208 / Geometry-Dash-Webport</a>. Der Webport wird vom offiziellen Projekt-Host geladen. <a href="https://gd-webport.pages.dev/" target="_blank" rel="noopener">Falls der eingebettete Modus Probleme macht: separat öffnen ↗</a></div>
     <div id="packGameFrameWrap" class="pack-game-frame-wrap hidden"><div class="pack-game-toolbar"><button onclick="showGameLibrary()">← Spielebibliothek</button><span id="packGameNow">SPIEL</span><button onclick="reloadPackGame()">Neu laden ↻</button></div><iframe id="packGameFrame" title="Browsergame" loading="eager" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; pointer-lock" referrerpolicy="no-referrer"></iframe></div>
     <div id="packGameLibrary" class="pack-game-library"></div>
   </section>
   <section id="featureOffers" class="feature-content hidden">
-    <div class="feature-heading"><div><span class="portal-kicker">DEIN MARKT IN NORF</span><h1>REWE Angebote</h1><p>REWE Fazli Erdogan-Zurikyan oHG · Lessingplatz 4, 41469 Neuss-Norf</p></div><div class="store-open">Gültig 14.12. bis 20.12.2026</div></div>
-    <div class="offer-meta"><span class="live-dot"></span><span>Marktangebote für REWE Norf · Angebotswoche 51</span><a href="https://www.rewe.de/angebote/neuss-norf/1469463/rewe-lessingplatz-4/" target="_blank" rel="noopener">Original bei REWE ↗</a></div>
+    <div class="feature-heading"><div><span class="portal-kicker">DEIN MARKT IN NORF</span><h1>REWE Angebote</h1><p>REWE Fazli Erdogan-Zurikyan oHG · Lessingplatz 4, 41469 Neuss-Norf</p></div><div class="store-open"><span id="reweValidity">Angebote werden wöchentlich aktualisiert</span></div></div>
+    <div class="offer-meta"><span class="live-dot"></span><span>Marktangebote für REWE Norf · Wöchentliche Marktangebote</span><a href="https://www.rewe.de/angebote/neuss-norf/1469463/rewe-lessingplatz-4/" target="_blank" rel="noopener">Original bei REWE ↗</a></div>
     <section class="rewe-top"><div class="rewe-section-head"><div><span class="portal-kicker">DIE BESTEN DEALS</span><h2>🔥 Top-Angebote</h2><p>Besonders beliebte Angebote aus deinem Markt.</p></div><span class="rewe-count">TOP 5</span></div>
       <div class="rewe-products">
         <article class="rewe-product featured"><span class="deal-ribbon">TOP-DEAL</span><div class="rewe-product-icon">🥤</div><div class="rewe-category">Alkoholfreie Getränke</div><h3>Red Bull Energy Drink</h3><p>Verschiedene Sorten · 0,25-l-Dose · zzgl. 0,25 € Pfand</p><div class="rewe-price"><strong>0,85 €</strong><del>1,49 €</del></div><small>3,40 €/l · REWE Bonus-Aktion</small></article>
@@ -611,19 +616,33 @@ function renderShopping(){const items=JSON.parse(localStorage.getItem('hubShoppi
 window.removeShoppingItem=i=>{const a=JSON.parse(localStorage.getItem('hubShopping')||'[]');a.splice(i,1);localStorage.setItem('hubShopping',JSON.stringify(a));renderShopping()};
 function escapeHtml(v){return v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const packGames={
-'2048':{title:'2048',file:'2048.html'},
-agar:{title:'Agar.io Lite',file:'agar-io-lite.html'},
-doodle:{title:'Doodle Jump',file:'doodle-jump.html'},
-
-mines:{title:'Minesweeper',file:'minesweeper.html'},
-wordle:{title:'Wordle Unlimited',file:'wordle-unlimited.html'},
-breakout:{title:'Idle Breakout',file:'idle-breakout.html'},
-stack:{title:'Stack',file:'stack.html'}
+geometry:{title:'Geometry Dash Webport',external:'https://gd-webport.pages.dev/',icon:'🔷',tag:'RHYTHMUS · PLATTFORMER',description:'Geometry Dash 2.2091 · Tastatur & Touch · offizieller Webport'}
 };
 let activePackGame='';
-window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+({'2048':'🔢',agar:'🟢',doodle:'🪂',mines:'💣',wordle:'🔤',breakout:'🧱',stack:'🗼'}[id])+'</span><span class="portal-tag">'+({'2048':'PUZZLE',agar:'ARCADE',doodle:'GESCHICKLICHKEIT',mines:'LOGIK',wordle:'WORTRÄTSEL',breakout:'IDLE',stack:'ARCADE'}[id])+'</span><strong>'+g.title+'</strong><small>Aus dem Offline HTML Games Pack</small><span class="hub-tile-action">Starten ↗</span></button>').join('');};
-window.openPackGame=id=>{const g=packGames[id];if(!g)return;if($('portalFeature').classList.contains('hidden'))portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.add('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');$('packGameFrame').src=new URL('games/'+g.file,document.baseURI).href;};
+window.showGameLibrary=()=>{activePackGame='';$('packGameTitle').textContent='Spielebibliothek';$('packGameFrameWrap').classList.add('hidden');$('gameLibraryNotice').classList.remove('hidden');$('packGameFrame').src='about:blank';$('packGameLibrary').classList.remove('hidden');$('packGameLibrary').innerHTML=Object.entries(packGames).map(([id,g])=>'<button class="pack-game-card" onclick="openPackGame(\''+id+'\')"><span class="pack-game-card-icon">'+g.icon+'</span><span class="portal-tag">'+g.tag+'</span><strong>'+g.title+'</strong><small>'+g.description+'</small><span class="hub-tile-action">Spielen ↗</span></button>').join('');};
+window.openPackGame=id=>{const g=packGames[id];if(!g)return;if($('portalFeature').classList.contains('hidden'))portalOpen('games');activePackGame=id;$('packGameTitle').textContent=g.title;$('packGameNow').textContent=g.title.toUpperCase();$('gameLibraryNotice').classList.add('hidden');$('packGameLibrary').classList.add('hidden');$('packGameFrameWrap').classList.remove('hidden');$('packGameFrame').src=g.external;};
 window.reloadPackGame=()=>{if(activePackGame)openPackGame(activePackGame)};
+
+// Load the latest REWE Norf offer snapshot produced by the weekly GitHub Action.
+(async()=>{
+ try{
+  const response=await fetch(new URL('data/rewe-offers.json',document.baseURI),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const snapshot=await response.json();
+  if(!Array.isArray(snapshot.offers)||snapshot.offers.length===0)throw new Error('No offers in snapshot');
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const iconFor=cat=>({drinks:'🥤',snacks:'🍫',fresh:'🥬',chilled:'🥛',frozen:'🧊',pantry:'🥫',beer:'🍺',drugstore:'🧴',household:'🧻',other:'🛍️'}[cat]||'🛍️');
+  const labelFor=cat=>({drinks:'Alkoholfreie Getränke',snacks:'Süßes & Salziges',fresh:'Obst & Gemüse',chilled:'Kühlung',frozen:'Tiefkühl',pantry:'Vorrat & Kochen',beer:'Bier',drugstore:'Drogerie',household:'Haushalt',other:'Weitere Angebote'}[cat]||'Weitere Angebote');
+  const list=$('reweProductList');
+  list.innerHTML=snapshot.offers.map(o=>'<article class="rewe-product" data-rewe-cats="'+esc(o.category||'other')+'"><div class="rewe-product-icon">'+iconFor(o.category)+'</div><div class="rewe-category">'+esc(o.categoryLabel||labelFor(o.category))+'</div>'+(o.image?'<img src="'+esc(o.image)+'" alt="" loading="lazy" style="width:100%;height:100px;object-fit:contain">':'')+'<h3>'+esc(o.name)+'</h3><p>'+esc(o.description||'')+'</p><div class="rewe-price"><strong>'+esc(o.price)+'</strong>'+(o.oldPrice?'<del>'+esc(o.oldPrice)+'</del>':'')+'</div><small>'+esc(o.unit||'')+'</small></article>').join('');
+  $('reweResultCount').textContent=snapshot.offers.length+' Angebote';
+  $('reweValidity').textContent=snapshot.validity||'Aktuelle Angebotswoche';
+  const meta=document.querySelector('.offer-meta span:nth-child(2)');
+  if(meta)meta.textContent='REWE Norf · '+snapshot.offers.length+' erfasste Angebote · Stand '+(snapshot.updatedAt||'aktuell');
+  window.filterReweCategory('all');
+ }catch(error){console.warn('REWE-Angebotsdaten konnten nicht geladen werden; zeige zuletzt eingebaute Übersicht.',error);}
+})();
+
 const reweNames={all:'Alle Angebote',drinks:'Alkoholfreie Getränke',snacks:'Süßes & Salziges',fresh:'Obst & Gemüse',chilled:'Kühlung',frozen:'Tiefkühl',pantry:'Vorrat & Kochen',beer:'Bier & alkoholfrei',drugstore:'Drogerie',household:'Haushalt'};
 window.filterReweCategory=cat=>{const cards=[...document.querySelectorAll('#reweProductList .rewe-product')];let count=0;cards.forEach(card=>{const show=cat==='all'||(card.dataset.reweCats||'').split(' ').includes(cat);card.style.display=show?'':'none';if(show)count++});$('reweEmptyState').classList.toggle('hidden',count!==0);document.querySelectorAll('#reweCategoryTabs button').forEach(btn=>btn.classList.toggle('active',btn.dataset.reweCat===cat));$('reweResultTitle').textContent=reweNames[cat]||reweNames.all;$('reweResultCount').textContent=count+' Angebote';};
 $('reweCategoryTabs').addEventListener('click',e=>{const btn=e.target.closest('button[data-rewe-cat]');if(btn)filterReweCategory(btn.dataset.reweCat)}); 
