@@ -41,6 +41,16 @@ jobs:
           page = Path("games/geometry-dash/index.html")
           html = page.read_text(encoding="utf-8")
 
+          # Use a balanced 1440x810 render buffer by default to reduce GPU work
+          # and improve input-to-frame latency. ?res=high remains available.
+          resolution_default = "if (gdResParam === null) gdResParam = gdParams.get('quality');"
+          if html.count(resolution_default) != 1:
+              raise SystemExit("Could not find the expected render-resolution setting exactly once")
+          html = html.replace(
+              resolution_default,
+              resolution_default + "\\nif (gdResParam === null) gdResParam = 'med';"
+          )
+
           # Keep the loader's manifest lookup inside this game's local assets folder.
           html = re.sub(
               r'<base href="[^"]*">',
