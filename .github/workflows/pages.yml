@@ -50,8 +50,8 @@ jobs:
               resolution_default,
               resolution_default
               + chr(10) + "if (gdResParam === null) gdResParam = 'low';"
-              + chr(10) + "if (gdParams.get('autosave') === '1') gdParams.delete('noauto');"
-              + chr(10) + "else gdParams.set('noauto', '');"
+              + chr(10) + "if (gdParams.get('noauto') === '1') gdParams.set('noauto', '');"
+              + chr(10) + "else gdParams.delete('noauto');"
               + chr(10) + "if (gdParams.toString() !== location.search.slice(1)) history.replaceState(history.state, '', location.pathname + (gdParams.toString() ? '?' + gdParams.toString() : '') + location.hash);"
           )
 
@@ -127,11 +127,16 @@ jobs:
                 ).arrayBuffer();
                 var xml = new TextDecoder().decode(xmlBuffer);
                 var match = /(<k>unlockValueKeeper<\/k>\s*<d>)([\s\S]*?)(<\/d>)/.exec(xml);
+                var body;
                 if (!match) {
-                  console.warn('[unlock] unlockValueKeeper not found; save left untouched');
-                  return false;
+                  // Fresh profiles may not have an unlockValueKeeper dictionary yet.
+                  // Create it at the root of the save instead of silently giving up.
+                  body = '';
+                  match = { index: xml.lastIndexOf('</dict>'), 0: '', 1: '<k>unlockValueKeeper</k><d>', 2: '', 3: '</d>' };
+                  if (match.index < 0) throw new Error('Save root dictionary is missing');
+                } else {
+                  body = match[2];
                 }
-                var body = match[2];
                 var prefixes = [
                   'i_', 'ship_', 'ball_', 'bird_', 'dart_', 'robot_', 'spider_',
                   'swing_', 'jetpack_', 'special_', 'c0_', 'c1_', 'death_', 'shipstreak_'
@@ -160,8 +165,13 @@ jobs:
                   else if (body.indexOf('<k>' + levelKey + '</k>') === -1) { body += '<k>' + levelKey + '</k><t />'; changed = true; }
                 }
                 if (!changed) return false;
-                xml = xml.slice(0, match.index) + match[1] + body + match[3] +
-                      xml.slice(match.index + match[0].length);
+                if (match[0]) {
+                  xml = xml.slice(0, match.index) + match[1] + body + match[3] +
+                        xml.slice(match.index + match[0].length);
+                } else {
+                  xml = xml.slice(0, match.index) + match[1] + body + match[3] +
+                        xml.slice(match.index);
+                }
                 var gzipped = await new Response(
                   new Blob([new TextEncoder().encode(xml)]).stream().pipeThrough(new CompressionStream('gzip'))
                 ).arrayBuffer();
