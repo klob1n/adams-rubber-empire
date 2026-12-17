@@ -50,6 +50,10 @@ jobs:
           html = html.replace('<base href="./">', '<base href="./assets/">')
           page.write_text(html, encoding="utf-8")
           PY
+          test -s games/geometry-dash/assets/gd_assets.json
+          echo "Geometry Dash manifest present: $(wc -c < games/geometry-dash/assets/gd_assets.json) bytes"
+      - name: Disable Jekyll processing
+        run: touch .nojekyll
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
