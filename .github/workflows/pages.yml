@@ -34,24 +34,60 @@ jobs:
           cp /tmp/gd-webport/index.html games/geometry-dash/index.html
           rsync -a --delete --exclude='.git' --exclude='index.html' --exclude='README.md' /tmp/gd-wasm/ games/geometry-dash/assets/
           python3 - <<'PY'
+          import json
+          import re
           from pathlib import Path
+
           page = Path("games/geometry-dash/index.html")
           html = page.read_text(encoding="utf-8")
-          replacements = {
-              "https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm@main/": "./assets/",
-              "https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm/": "./assets/",
-              "https://raw.githubusercontent.com/Ale7208/geometry-dash-wasm/main/": "./assets/",
-          }
-          for old, new in replacements.items():
-              html = html.replace(old, new)
-          # The loader requests gd_assets.json and gd_assets.js relative to
-          # document.baseURI. Keep the base inside the local assets directory
-          # so the manifest resolves to ./assets/gd_assets.json.
-          html = html.replace('<base href="./">', '<base href="./assets/">')
+
+          # Keep the loader's manifest lookup inside this game's local assets folder.
+          html = re.sub(
+              r'<base href="[^"]*">',
+              '<base href="./assets/">',
+              html,
+              count=1
+          )
+
+          # The upstream page contains an extra script that forcibly rewrites the
+          # WASM URL to raw.githubusercontent.com. Remove it so all game files
+          # consistently load from this GitHub Pages deployment.
+          html, removed = re.subn(
+              r'<script>\(function\(\)\{var WASM_URL=.*?</script>',
+              '',
+              html,
+              count=1,
+              flags=re.DOTALL
+          )
+          if removed != 1:
+              raise SystemExit("Could not find the upstream WASM URL override script")
+
+          # Use absolute project-site paths. This avoids Safari/base-URL ambiguity
+          # and prevents payload requests from accidentally resolving elsewhere.
+          page_prefix = "/adams-rubber-empire/games/geometry-dash/assets/"
+          manifest_path = Path("games/geometry-dash/assets/gd_assets.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          manifest["wasm"]["url"] = page_prefix + manifest["wasm"]["url"].lstrip("./")
+          for chunk in manifest.get("data", {}).get("chunks", []):
+              chunk["url"] = page_prefix + chunk["url"].lstrip("./")
+          manifest_path.write_text(
+              json.dumps(manifest, separators=(",", ":")),
+              encoding="utf-8"
+          )
           page.write_text(html, encoding="utf-8")
+
+          # Fail the build if any manifest-referenced payload is missing.
+          assets = Path("games/geometry-dash/assets")
+          paths = [manifest["wasm"]["url"].split(page_prefix, 1)[-1]]
+          paths += [
+              chunk["url"].split(page_prefix, 1)[-1]
+              for chunk in manifest.get("data", {}).get("chunks", [])
+          ]
+          missing = [p for p in paths if not (assets / p).is_file()]
+          if missing:
+              raise SystemExit("Missing Geometry Dash payload files: " + ", ".join(missing))
+          print(f"Verified {len(paths)} Geometry Dash payload files")
           PY
-          test -s games/geometry-dash/assets/gd_assets.json
-          echo "Geometry Dash manifest present: $(wc -c < games/geometry-dash/assets/gd_assets.json) bytes"
       - name: Disable Jekyll processing
         run: touch .nojekyll
       - name: Upload site
