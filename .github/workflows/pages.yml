@@ -131,16 +131,18 @@ jobs:
                   'i_', 'ship_', 'ball_', 'bird_', 'dart_', 'robot_', 'spider_',
                   'swing_', 'jetpack_', 'special_', 'c0_', 'c1_', 'death_', 'shipstreak_'
                 ];
-                var added = 0;
+                var added = 0, changed = false;
                 for (var p = 0; p < prefixes.length; p++) {
                   for (var id = 0; id <= 1000; id++) {
                     var key = prefixes[p] + id;
                     var entry = new RegExp('(<k>' + key + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
                     if (entry.test(body)) {
                       body = body.replace(entry, '$1<t />');
+                      changed = true;
                     } else if (body.indexOf('<k>' + key + '</k>') === -1) {
                       body += '<k>' + key + '</k><t />';
                       added++;
+                      changed = true;
                     }
                   }
                 }
@@ -149,10 +151,10 @@ jobs:
                 for (var u = 0; u < levelUnlocks.length; u++) {
                   var levelKey = levelUnlocks[u];
                   var levelEntry = new RegExp('(<k>' + levelKey + '<\\/k>\\s*)<(?:f|t)\\s*\\/>');
-                  if (levelEntry.test(body)) body = body.replace(levelEntry, '$1<t />');
-                  else if (body.indexOf('<k>' + levelKey + '</k>') === -1) body += '<k>' + levelKey + '</k><t />';
+                  if (levelEntry.test(body)) { body = body.replace(levelEntry, '$1<t />'); changed = true; }
+                  else if (body.indexOf('<k>' + levelKey + '</k>') === -1) { body += '<k>' + levelKey + '</k><t />'; changed = true; }
                 }
-                if (!added && body === match[2]) return true;
+                if (!changed) return false;
                 xml = xml.slice(0, match.index) + match[1] + body + match[3] +
                       xml.slice(match.index + match[0].length);
                 var gzipped = await new Response(
@@ -187,6 +189,18 @@ jobs:
           # Apply the unlock patch after restoring the visitor's existing save,
           # and before the game reads its profile. Keep the boot sequence intact.
           callback_start = "restoreSaves(function () {"
+          # New visitors may not have a save file until the first boot.
+          # Retry once the game has created its default save, then reload only
+          # when the unlock flags were actually changed.
+          post_boot = "r.then(function () { say('gd_boot resolved');"
+          if html.count(post_boot) != 1:
+              raise SystemExit("Could not find the Geometry Dash boot completion callback exactly once")
+          html = html.replace(
+              post_boot,
+              "r.then(function () { gdApplyAllIconUnlocks().then(function (changed) { if (changed) location.reload(); }); say('gd_boot resolved');",
+              1
+          )
+
           if html.count(callback_start) != 1:
               raise SystemExit("Could not find the save-restore callback exactly once")
           html = html.replace(
