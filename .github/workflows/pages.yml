@@ -48,7 +48,7 @@ jobs:
               raise SystemExit("Could not find the expected render-resolution setting exactly once")
           html = html.replace(
               resolution_default,
-              resolution_default + "\nif (gdResParam === null) gdResParam = 'med';"
+              resolution_default + "\nif (gdResParam === null) gdResParam = 'low';\nif (gdParams.get('autosave') === '1') gdParams.delete('noauto');\nelse gdParams.set('noauto', '');\nif (gdParams.toString() !== location.search.slice(1)) history.replaceState(history.state, '', location.pathname + (gdParams.toString() ? '?' + gdParams.toString() : '') + location.hash);
           )
 
           # Keep the loader's manifest lookup inside this game's local assets folder.
@@ -100,6 +100,7 @@ jobs:
           </style>
           <div id="gdQuickControls" aria-label="Spielsteuerung">
             <button id="gdFullscreen" type="button" aria-label="Vollbild aktivieren">⛶ Vollbild</button>
+            <button id="gdSaveNow" type="button" aria-label="Spielstand speichern" title="Manuelles Speichern im Performance-Modus">💾 Save</button>
             <button id="gdPanic" type="button" aria-label="Spiel verlassen">✕ Panik</button>
           </div>
           <script>
@@ -107,6 +108,12 @@ jobs:
             var root=document.documentElement;
             var full=document.getElementById('gdFullscreen');
             var panic=document.getElementById('gdPanic');
+            var save=document.getElementById('gdSaveNow');
+            save.addEventListener('click',function(){
+              var nativeSave=document.getElementById('saveBtn');
+              if(nativeSave) nativeSave.click();
+              else if(typeof window.gdPersist==='function') window.gdPersist();
+            });
             function setFull(on){
               root.classList.toggle('gd-ui-fullscreen',on);
               full.textContent=on?'⤢ Vollbild aus':'⛶ Vollbild';
