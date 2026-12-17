@@ -74,6 +74,68 @@ jobs:
               json.dumps(manifest, separators=(",", ":")),
               encoding="utf-8"
           )
+          # Add a touch-friendly fullscreen control and an emergency exit.
+          controls = r"""
+          <style>
+          html.gd-ui-fullscreen,html.gd-ui-fullscreen body{width:100%;height:100%;overflow:hidden}
+          html.gd-ui-fullscreen #app{position:fixed;inset:0;width:100vw;height:100dvh;z-index:10}
+          html.gd-ui-fullscreen #stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+          html.gd-ui-fullscreen canvas{max-width:100vw;max-height:100dvh;object-fit:contain}
+          html,body,#app,#stage,canvas{ -webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+          #gdQuickControls{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;gap:8px;align-items:center;pointer-events:auto}
+          #gdQuickControls button{appearance:none;border:1px solid #ffffff55;border-radius:12px;padding:10px 13px;background:rgba(12,18,30,.88);color:#fff;font:700 13px/1.1 system-ui,-apple-system,sans-serif;box-shadow:0 3px 16px #0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:manipulation}
+          #gdQuickControls button:active{transform:scale(.96)}
+          #gdPanic{background:rgba(125,29,39,.94)!important;border-color:#ff9b9b88!important}
+          @media(orientation:landscape){#gdQuickControls{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}}
+          </style>
+          <div id="gdQuickControls" aria-label="Spielsteuerung">
+            <button id="gdFullscreen" type="button" aria-label="Vollbild aktivieren">⛶ Vollbild</button>
+            <button id="gdPanic" type="button" aria-label="Spiel verlassen">✕ Panik</button>
+          </div>
+          <script>
+          (function(){
+            var root=document.documentElement;
+            var full=document.getElementById('gdFullscreen');
+            var panic=document.getElementById('gdPanic');
+            function setFull(on){
+              root.classList.toggle('gd-ui-fullscreen',on);
+              full.textContent=on?'⤢ Vollbild aus':'⛶ Vollbild';
+              full.setAttribute('aria-label',on?'Vollbild beenden':'Vollbild aktivieren');
+            }
+            full.addEventListener('click',async function(){
+              var active=!!(document.fullscreenElement||root.classList.contains('gd-ui-fullscreen'));
+              if(!active){
+                try{
+                  if(root.requestFullscreen) await root.requestFullscreen();
+                  else if(document.body.webkitRequestFullscreen) document.body.webkitRequestFullscreen();
+                }catch(e){}
+                setFull(true);
+              }else{
+                try{
+                  if(document.fullscreenElement&&document.exitFullscreen) await document.exitFullscreen();
+                  else if(document.webkitFullscreenElement&&document.webkitExitFullscreen) document.webkitExitFullscreen();
+                }catch(e){}
+                setFull(false);
+              }
+            });
+            document.addEventListener('fullscreenchange',function(){setFull(!!document.fullscreenElement);});
+            document.addEventListener('webkitfullscreenchange',function(){setFull(!!document.webkitFullscreenElement);});
+            panic.addEventListener('click',function(){
+              // Browsers generally forbid scripts from closing tabs they did not open.
+              // Leave the game and return to the site's home page as a reliable fallback.
+              try{window.close();}catch(e){}
+              window.location.replace('../../');
+            });
+            document.addEventListener('contextmenu',function(e){
+              if(e.target.closest('#gdQuickControls')) return;
+              e.preventDefault();
+            });
+          })();
+          </script>
+          """
+          if "</body>" not in html:
+              raise SystemExit("Could not find </body> to inject Geometry Dash controls")
+          html = html.replace("</body>", controls + "\\n</body>", 1)
           page.write_text(html, encoding="utf-8")
 
           # Fail the build if any manifest-referenced payload is missing.
